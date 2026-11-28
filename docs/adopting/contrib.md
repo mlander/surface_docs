@@ -23,7 +23,7 @@ Rung 3 is optional, and its cost arrives one owner at a time. Core's policy allo
 The generated form's id comes from its route name:
 
 ```php
---8<-- "src/Form/SurfaceOperationForm.php:367:372"
+--8<-- "src/Form/SurfaceOperationForm.php:374:379"
 ```
 
 The alter moves to an alter of the structure. The proof of concept adds the same two settings to content types both ways. The form alter, which keeps working:
