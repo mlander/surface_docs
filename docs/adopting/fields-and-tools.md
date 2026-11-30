@@ -1,3 +1,7 @@
+---
+human_reviewed: 2026-11-30
+---
+
 # Example 3: Fields and Tool API tools
 
 A field on a bundle becomes one resource, `field.instance`, with three operations: `create` makes a new field, its storage included; `add` puts an existing field on another bundle; and `update` changes a field on its bundle. Each operation becomes a Tool API tool. The three read one structure, so their inputs agree.
