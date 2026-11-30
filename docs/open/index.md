@@ -1,6 +1,6 @@
 # Open questions
 
-The steps need these answered. Each is open to proposals.
+The path needs these answered. Each is open to proposals.
 
 ## The schema language {#schema-language}
 

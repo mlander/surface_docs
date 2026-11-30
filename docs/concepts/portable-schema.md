@@ -64,4 +64,4 @@ Plain JSON Schema keywords come first. Most of what core's definitions cannot sa
 
 ---
 
-Portable Schema is step 1 of the [path into core](../path/index.md).
+Portable Schema is part of the [foundation](../path/index.md#foundation) of the path into core.

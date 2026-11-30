@@ -96,4 +96,4 @@ The registration's class is unchanged and does not know the second module exists
 
 ---
 
-Structures are step 1 of the [path into core](../path/index.md).
+Structures are part of the [foundation](../path/index.md#foundation) of the path into core.

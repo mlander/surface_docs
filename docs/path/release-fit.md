@@ -1,10 +1,10 @@
 # Release fit
 
-Every step is meant to land in a minor release of Drupal core. This is the proof of concept authors' reading of core's change policies; a core committer has not reviewed it yet.
+Every piece is meant to land in a minor release of Drupal core. This is the proof of concept authors' reading of core's change policies; a core committer has not reviewed it yet.
 
 ## The new parts are additive
 
-Minor releases may add new APIs and features as long as public APIs stay backward compatible ([Allowed changes](https://www.drupal.org/about/core/policies/core-change-policies/allowed-changes#s-apis)). Each step adds code beside what exists: new classes, attributes and services, and new methods on data definition interfaces not marked `@api` ([Interfaces](https://www.drupal.org/about/core/policies/core-change-policies/bc-policy#Interfaces-non-test)). Stored config does not change, and only a write through an operation is checked more strictly, so a site behaves as it did before.
+Minor releases may add new APIs and features as long as public APIs stay backward compatible ([Allowed changes](https://www.drupal.org/about/core/policies/core-change-policies/allowed-changes#s-apis)). Each piece adds code beside what exists: new classes, attributes and services, and new methods on data definition interfaces not marked `@api` ([Interfaces](https://www.drupal.org/about/core/policies/core-change-policies/bc-policy#Interfaces-non-test)). Stored config does not change, and only a write through an operation is checked more strictly, so a site behaves as it did before.
 
 A generated form changes a form's element tree. Policy allows that in a minor release ([Render arrays](https://www.drupal.org/about/core/policies/core-change-policies/frontend-bc-policy#render-arrays)), but a contributed module that alters the form has to move its alter. That is why each owner switches its forms at its own pace ([What contrib sees](../adopting/contrib.md)).
 

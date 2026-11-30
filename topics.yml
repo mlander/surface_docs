@@ -23,12 +23,10 @@ levels:
 destinations:
   groundwork:
     label: Core, groundwork
-  core-1:
-    label: Core, step 1
-  core-2:
-    label: Core, step 2
-  core-3:
-    label: Core, step 3
+  foundation:
+    label: Core, foundation
+  forms:
+    label: Core, generated forms
   poc:
     label: Stays in the proof of concept
   later:
@@ -39,7 +37,7 @@ destinations:
 packages:
   groundwork:
     label: Groundwork in core
-    summary: Small additive changes to Typed Data, validation and the Field API that improve what is read from core's definitions. Alongside the steps, not a concept of its own.
+    summary: Small additive changes to Typed Data, validation and the Field API that improve what is read from core's definitions. Alongside the path, not a concept of its own.
   structures:
     label: Structures
     summary: The description of a thing's data. Declared in Portable Schema by the module that owns the data, or read from config schema and field definitions.
@@ -76,7 +74,7 @@ topics:
   - slug: structure
     title: The structure
     package: structures
-    destination: core-1
+    destination: foundation
     page: concepts/structures.md
     maturity: null
     evidence:
@@ -89,7 +87,7 @@ topics:
   - slug: reading-config-schema
     title: Structures read from config schema
     package: structures
-    destination: core-1
+    destination: foundation
     page: concepts/structures.md#read-from-config-schema
     maturity: null
     evidence:
@@ -103,7 +101,7 @@ topics:
   - slug: reading-field-definitions
     title: Structures read from field definitions
     package: structures
-    destination: core-1
+    destination: foundation
     page: concepts/structures.md#read-from-field-definitions
     maturity: null
     evidence:
@@ -116,7 +114,7 @@ topics:
   - slug: declaring-a-structure
     title: Declaring a structure in code
     package: structures
-    destination: core-1
+    destination: foundation
     page: concepts/structures.md#declared-in-code
     maturity: null
     evidence:
@@ -129,7 +127,7 @@ topics:
   - slug: variants
     title: Keys that depend on another key's value
     package: structures
-    destination: core-1
+    destination: foundation
     page: concepts/structures.md#variants
     maturity: null
     evidence:
@@ -142,7 +140,7 @@ topics:
   - slug: options
     title: Choices that depend on the site
     package: structures
-    destination: core-1
+    destination: foundation
     page: concepts/structures.md#choices
     maturity: null
     evidence:
@@ -170,7 +168,7 @@ topics:
   - slug: resource
     title: The resource
     package: resources
-    destination: core-2
+    destination: foundation
     page: concepts/resources-operations.md
     maturity: null
     evidence:
@@ -183,7 +181,7 @@ topics:
   - slug: operation
     title: The operation
     package: resources
-    destination: core-2
+    destination: foundation
     page: concepts/resources-operations.md#operations
     maturity: null
     evidence:
@@ -196,7 +194,7 @@ topics:
   - slug: access
     title: Access and permissions
     package: resources
-    destination: core-2
+    destination: foundation
     page: concepts/resources-operations.md#access
     maturity: null
     evidence:
@@ -209,7 +207,7 @@ topics:
   - slug: validation
     title: One validation for every way in
     package: resources
-    destination: core-2
+    destination: foundation
     page: concepts/resources-operations.md#validation
     maturity: null
     evidence:
@@ -222,7 +220,7 @@ topics:
   - slug: storage
     title: Storage stays where it is
     package: resources
-    destination: core-2
+    destination: foundation
     page: concepts/resources-operations.md#storage
     maturity: null
     evidence:
@@ -237,7 +235,7 @@ topics:
   - slug: narrowing
     title: Adding to and narrowing another module's description
     package: structures
-    destination: core-2
+    destination: foundation
     page: concepts/structures.md#another-module
     maturity: null
     evidence:
@@ -264,7 +262,7 @@ topics:
   - slug: served-contract
     title: The served contract
     package: portable-schema
-    destination: core-2
+    destination: foundation
     page: concepts/portable-schema.md#served
     maturity: null
     evidence:
@@ -292,7 +290,7 @@ topics:
   - slug: generated-forms
     title: Forms read from the description
     package: resources
-    destination: core-3
+    destination: forms
     page: concepts/resources-operations.md#forms
     maturity: null
     evidence:
@@ -305,7 +303,7 @@ topics:
   - slug: widgets
     title: Widgets for generated forms
     package: resources
-    destination: core-3
+    destination: forms
     page: concepts/resources-operations.md#widgets
     maturity: null
     evidence:
@@ -320,7 +318,7 @@ topics:
   - slug: tool-api
     title: Operations as Tool API tools
     package: resources
-    destination: core-2
+    destination: foundation
     page: why/not-tool-api.md
     maturity: null
     evidence:

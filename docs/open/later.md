@@ -1,6 +1,6 @@
 # Questions for another day
 
-None of these has to be answered for the steps. They are listed so that nothing decided now closes them off.
+None of these has to be answered for the path. They are listed so that nothing decided now closes them off.
 
 - **Typed Data and config schema.** Portable Schema is meant to eventually succeed both as the way core describes data. That is a long way off, and until then both stay and are read as they are.
 - **Field widgets.** Whether field widgets and the elements a generated form uses grow toward one shared contract.
