@@ -61,6 +61,21 @@ A key whose stored value is never read back, such as an API key, is marked with 
 
 The form draws a password field that keeps the stored value when left empty, the Tool API tool marks the key write only, and no read returns it.
 
+### Computed values {#computed}
+
+A key whose value follows from other keys, such as a machine name from a label, is computed. This is the machine name of a content type, as an example module in the proof of concept declares it ([`surface_examples_node_type`](https://git.drupalcode.org/project/surface/-/tree/b6564983/modules/surface_examples_node_type) supplies a resource for content types, since core has none):
+
+```php
+--8<-- "modules/surface_examples_node_type/src/Resource/NodeTypeResource.php:120:129"
+```
+
+`using` names the class that computes it, from the values of the keys in `from` and nothing else. `when` says when: once, on create; again whenever a source changes; or, as here, only when the caller does not send one. The last is the exception: every other computed key is marked `readOnly`, a form draws it fixed, and a caller cannot set it.
+
+It is checked by its own rules like any key, and a refusal names the keys it came from, since those are what the caller can change. A value that needs a service or the clock, such as a changed time, is not a computed key. Storage adds it.
+
+!!! question "TBD"
+    The proof of concept allows a computed key on a resource only. The direction is that a structure and a resource are declared with one builder, and a resource adds only identity, storage and operations.
+
 ## Alter/Extend structures {#another-module}
 
 A module adds its own keys to another module's structure in an alter class. It may narrow the owner's rules, never widen them. Its keys are stored under `third_party_settings.<module>`, so the owner's storage and schema never need to know them. Config entities already have this place, and simple config would get it ([the path into core](../path/index.md)).
