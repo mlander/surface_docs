@@ -1,5 +1,6 @@
 ---
 topic: resource
+human_reviewed: 2026-11-30
 ---
 
 # Resources and operations
