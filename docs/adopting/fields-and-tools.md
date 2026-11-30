@@ -40,6 +40,17 @@ The keys are declared once, in `defineInputs()`, and every operation reads them.
 
 `settings` depends on `field_type`. A field type whose module declares a settings class uses it. Every other field type has its settings read from its config schema, `field.field_settings.<field type>`, so the Tool API tools can add any field Field UI can.
 
+## The storage, a resource of its own {#field-storage}
+
+A field's storage is shared by every bundle that uses the field: how many values it holds, whether it is translatable, and its settings. It is a second resource, `field.storage`, whose update and read name it by entity type and field name. A change made there says that it reaches every bundle.
+
+`create` takes a `storage` as well, because a field cannot exist without one. One call writes both, the storage first. `Schema::of('field.storage')` points at the storage resource, so its keys and checks are declared once.
+
+Field UI's edit form changes a field and its storage on one page. A generated form would do the same by drawing both update operations, each as its own section with its own contract, behind one save button.
+
+!!! question "TBD"
+    In the proof of concept, `reuse` and `update` also take `storage`, so a call on one bundle's field can change the storage other bundles share. The direction is to leave it to `field.storage`. Drawing two resources on one form is not built ([open question](../open/index.md#beside)), and neither is deleting a field. Core deletes a storage with its last field, so the storage resource needs no delete of its own.
+
 ## The address settings
 
 `surface_examples_address` declares the address settings once:
