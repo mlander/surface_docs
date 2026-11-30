@@ -11,34 +11,59 @@ Only the new way in is strict. `Config::save()`, a config action and a hand-writ
 | Owner's rung | The owner | Another module |
 |---|---|---|
 | 0. Nothing | No change. | No change. |
-| 1. A resource beside the form | Adds a resource class. Its form, route and config schema stay. | No change. Its `hook_form_alter()` still runs. It may also call the operation. |
+| 1. A resource beside the form(s) | Adds a resource class. Its forms, routes and config schema stay. | Nothing has to change. Its `hook_form_alter()` still runs. If it adds settings or checks, it should add an alter of the resource as well, so they reach every other way in ([below](#alter)). It may also call the operation. |
 | 2. An explicit structure | Declares a plugin's settings in Portable Schema. | No change. |
-| 3. The generated form | Points its route at the operation's form. | The form has a new form id and element tree, so a `hook_form_alter()` on it has to move. |
-| 4. Old code removed | Deletes the form's build, validate and submit methods. | Nothing beyond rung 3. |
+| 3. The generated form(s) | Points each form's route at the operation's form. | The form has a new form id and element tree, so a `hook_form_alter()` on it has to move. A module that added its alter at rung 1 deletes its form alter instead, or keeps only what is cosmetic. |
+| 4. Old code removed | Deletes the hand-written form classes, often whole. | Nothing beyond rung 3. |
+
+## Adding an alter at rung 1 {#alter}
+
+A form alter changes one form. Once the owner has a resource, a Tool API tool, an HTTP call or Drush runs the operation without that form. A setting the form alter adds cannot be sent there and is missing from the contract, and a check it adds does not run. Values already stored are kept.
+
+An alter of the resource adds the same setting to the contract. The proof of concept adds two settings to content types both ways. This is the second one, a list of audience tags. The form alter, which keeps working:
+
+```php
+--8<-- "modules/surface_examples_extras/src/Hook/NodeTypeFormHooks.php:68:69"
+
+    // Loading the content type and its stored tags is left out.
+
+--8<-- "modules/surface_examples_extras/src/Hook/NodeTypeFormHooks.php:82:86"
+
+      // The other setting is left out.
+
+--8<-- "modules/surface_examples_extras/src/Hook/NodeTypeFormHooks.php:112:122"
+```
+
+Its element validator splits the text on commas, lower cases each tag and checks it. Only this form runs it.
+
+The alter, a class that names the resource it adds to:
+
+```php
+--8<-- "modules/surface_examples_extras/src/Alter/NodeTypeAlter.php:61:62"
+
+  // The constructor is left out.
+
+  public function alterInputs(BlueprintAdditionsInterface $inputs): void {
+
+    // The other setting is left out.
+
+--8<-- "modules/surface_examples_extras/src/Alter/NodeTypeAlter.php:97:107"
+  }
+```
+
+The setting is now part of the operation wherever it runs: the Tool API tool, the HTTP endpoint and its OpenAPI description, and Drush. It is stored where the form alter already stores it, under `third_party_settings.<module>`. An alter can add keys and narrow the owner's rules, and cannot loosen them. Config entities have that place today, and simple config would get it ([Structures](../path/structures.md)).
+
+Until the owner reaches rung 3 the module has both, and the setting is described twice. A module whose form alter is only cosmetic needs no alter.
 
 ## When a form alter has to move
 
 Rung 3 is optional, and its cost arrives one owner at a time. Core's policy allows form arrays to change in a minor release ([frontend backward compatibility](https://www.drupal.org/about/core/policies/core-change-policies/frontend-bc-policy#render-arrays)), and core would move its own forms one at a time.
 
-The generated form's id comes from its route name:
+Settings and checks move to an alter of the resource, as above. The generated form draws them with the owner's keys, so the form alter for them can go. What is cosmetic stays a form alter, on the generated form's id, which comes from its route name:
 
 ```php
 --8<-- "src/Form/SurfaceOperationForm.php:374:379"
 ```
-
-The alter moves to an alter of the structure. The proof of concept adds the same two settings to content types both ways. The form alter, which keeps working:
-
-```php
---8<-- "modules/surface_examples_extras/src/Hook/NodeTypeFormHooks.php:68:69"
-```
-
-Moved, it is a class that names the resource it adds to:
-
-```php
---8<-- "modules/surface_examples_extras/src/Alter/NodeTypeAlter.php:61:62"
-```
-
-Moved, the setting also reaches the Tool API tool, which a form alter never does.
 
 ## A module that copies another module's definitions
 
