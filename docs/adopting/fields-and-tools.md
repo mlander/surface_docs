@@ -49,7 +49,7 @@ A field's storage is shared by every bundle that uses the field: how many values
 Field UI's edit form changes a field and its storage on one page. A generated form would do the same by drawing both update operations, each as its own section with its own contract, behind one save button.
 
 !!! question "TBD"
-    In the proof of concept, `reuse` and `update` also take `storage`, so a call on one bundle's field can change the storage other bundles share. The direction is to leave it to `field.storage`. Drawing two resources on one form is not built ([open question](../open/index.md#beside)), and neither is deleting a field. Core deletes a storage with its last field, so the storage resource needs no delete of its own.
+    In the proof of concept, `reuse` and `update` also take `storage`, so a call on one bundle's field can change the storage other bundles share. The direction is to leave it to `field.storage`. A generated form can already draw several resources as steps that end in one save. Drawing them as sections of one page, as Field UI does, is not built, and neither is deleting a field. Core deletes a storage with its last field, so the storage resource needs no delete of its own.
 
 ## The address settings
 
