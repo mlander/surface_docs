@@ -13,7 +13,7 @@ Beside existing code it adds an optional route for a generated form, and an acce
 The one new piece is the description and the operations that run through it. It builds on:
 
 - **Config schema and field definitions.** Read into structures wherever a module has not declared its own: content entity fields, plugin settings, and config another module owns. A declared key is still checked against config schema at its path.
-- **Constraint plugins.** Core's constraints stay. Those JSON Schema can state, such as a length or a pattern, are written as keywords a client can check itself; the rest, such as `ValidPath`, run on the server as core's plugins ([how each lands](../path/portable-schema.md#constraints)).
+- **Constraint plugins.** Core's constraints stay. Those JSON Schema can state, such as a length or a pattern, are written as keywords a client can check itself; the rest, such as `ValidPath`, run on the server as core's plugins ([how each lands](../concepts/portable-schema.md#constraints)).
 - **JSON Schema.** Core already derives it from Typed Data and uses it for component props. A structure is written in it, as Portable Schema.
 - **Form API elements.** A generated form is built from them. Field widgets do not change.
 - **Tool API.** When it is installed, every operation is published as a Tool API tool.

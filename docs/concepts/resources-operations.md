@@ -6,7 +6,7 @@ topic: resource
 
 A resource is a thing with identity and storage: a config object, a placed block, a content type, a node. An operation is a named action on it, with its input, a permission and its checks. A form, a Tool API tool, an HTTP call and Drush are each one way to run an operation, and all of them run the same checks.
 
-Entity types already have most of this: storage, access per field and, for content entities, validation that JSON:API and REST run on a write. A simple config object has none of it. Its form class holds the checks and its route holds the permission, so a Drush command, a config action or an agent that writes the same settings asks no permission and runs no validation unless its author wrote them. Step 2 gives a config object named operations, each with a permission, and validates a write through one against its config schema before it saves.
+Entity types already have most of this: storage, access per field and, for content entities, validation that JSON:API and REST run on a write. A simple config object has none of it. Its form class holds the checks and its route holds the permission, so a Drush command, a config action or an agent that writes the same settings asks no permission and runs no validation unless its author wrote them. Operations give a config object named actions, each with a permission, and validates a write through one against its config schema before it saves.
 
 ## Operations
 
@@ -40,10 +40,10 @@ Operations are declared on the resource's class with attributes, as plugins and 
 --8<-- "modules/surface_examples_block/src/Resource/BlockPlacementResource.php:35:48"
 ```
 
-And a singleton's, from [`surface_examples_first`](https://git.drupalcode.org/project/surface/-/tree/b6564983/modules/surface_examples_first), an example module with one settings page, for a newsletter ([its keys](structures.md#declared-in-code)):
+And a singleton's, core's site information settings, as [`surface_examples_site`](https://git.drupalcode.org/project/surface/-/tree/b6564983/modules/surface_examples_site) declares them ([its keys](structures.md#declared-in-code)):
 
 ```php
---8<-- "modules/surface_examples_first/src/Resource/NewsletterResource.php:18:27"
+--8<-- "modules/surface_examples_site/src/Resource/SiteInformationResource.php:40:49"
 ```
 
 The read is derived from the update.
@@ -74,8 +74,12 @@ Storage stays where it is: a config object, a config entity saved through its ow
 
 ## Forms
 
-Generated forms are step 4 and optional. A hand-written form can keep running the operation, and a module replaces it with a generated one at its own pace, or never. Automatic form generation will scale from small simple forms to complex, dynamic use cases, and form alters stay available for cosmetic changes. Because a form is drawn from the [Portable Schema](portable-schema.md) document, a headless client or a React app can draw the same form.
+Generated forms are optional. A hand-written form can keep running the operation, and a module replaces it with a generated one at its own pace, or never. Automatic form generation will scale from small simple forms to complex, dynamic use cases, and form alters stay available for cosmetic changes. Because a form is drawn from the [Portable Schema](portable-schema.md) document, a headless client or a React app can draw the same form.
 
 ## Widgets
 
 Field widgets are not changed. A generated form chooses its own elements from each key's schema. Whether the two grow toward one shared contract is a [question for another day](../open/later.md).
+
+---
+
+Operations are step 2 of the [path into core](../path/index.md), and generated forms are step 4.

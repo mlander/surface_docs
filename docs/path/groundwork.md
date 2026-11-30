@@ -6,7 +6,7 @@ topic: facts-on-a-definition
 
 Core's data definitions cannot state some facts a description needs: a default, example values, a label for each allowed choice, and rules that depend on another key. The groundwork adds them to Typed Data, validation and the Field API.
 
-A module states these facts itself for the keys it [declares in Portable Schema](structures.md#declared-in-code). The groundwork is for the keys that are read from core's definitions: config another module owns, a plugin with only config schema, and fields. Many contributed modules will change nothing and be read this way for a long time, so what their definitions can state decides how good their forms, Tool API tools and endpoints are. The groundwork happens alongside the [four steps](index.md), and neither waits for the other.
+A module states these facts itself for the keys it [declares in Portable Schema](../concepts/structures.md#declared-in-code). The groundwork is for the keys that are read from core's definitions: config another module owns, a plugin with only config schema, and fields. Many contributed modules will change nothing and be read this way for a long time, so what their definitions can state decides how good their forms, Tool API tools and endpoints are. The groundwork happens alongside the [four steps](index.md), and neither waits for the other.
 
 Each change pays off alone. Core already derives JSON Schema from definitions, so a definition that states its default shows it there with no other change.
 

@@ -26,7 +26,7 @@ A module declares the keys it owns in Portable Schema. For config another module
 
 ## Not only config
 
-Config schema covers config only. Content entities and plugin settings need the same answers, and today they are written in other places: field definitions, form classes, plugin methods. One description covers all of them. It is written as JSON Schema, which core already uses for component props and which Tool API already produces for its clients; [Portable Schema](../path/portable-schema.md) adds the few extension keywords plain JSON Schema lacks.
+Config schema covers config only. Content entities and plugin settings need the same answers, and today they are written in other places: field definitions, form classes, plugin methods. One description covers all of them. It is written as JSON Schema, which core already uses for component props and which Tool API already produces for its clients; [Portable Schema](../concepts/portable-schema.md) adds the few extension keywords plain JSON Schema lacks.
 
 ## And forms when wanted
 

@@ -67,6 +67,11 @@ markdown_extensions:
 
 nav:
   - Home: index.md
+  - Concepts:
+      - concepts/index.md
+      - Structures: concepts/structures.md
+      - Resources and operations: concepts/resources-operations.md
+      - Portable Schema: concepts/portable-schema.md
   - Why:
       - why/index.md
       - Why not Tool API: why/not-tool-api.md
@@ -80,9 +85,6 @@ nav:
       - What contrib sees: adopting/contrib.md
   - Path into core:
       - path/index.md
-      - Structures: path/structures.md
-      - Resources and operations: path/resources-operations.md
-      - Portable Schema: path/portable-schema.md
       - Groundwork in core: path/groundwork.md
       - Stays in the proof of concept: path/stays-in-poc.md
       - Release fit: path/release-fit.md

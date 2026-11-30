@@ -4,7 +4,7 @@ The steps need these answered. Each is open to proposals.
 
 ## The schema language {#schema-language}
 
-Most of what core's JSON Schema output lacks can be said with plain JSON Schema keywords, and a small set needs agreed extension keywords, such as a rule only the server can check. [Portable Schema](../path/portable-schema.md) fixes that set, with validators in PHP and JavaScript that give the same answers. Which dialect core adopts, and how it relates to the validator core uses for component props, is open. So is its PHP validator's license: it builds on opis/json-schema, which is Apache-2.0, and Portable Schema's README says core would need a GPLv2-compatible base.
+Most of what core's JSON Schema output lacks can be said with plain JSON Schema keywords, and a small set needs agreed extension keywords, such as a rule only the server can check. [Portable Schema](../concepts/portable-schema.md) fixes that set, with validators in PHP and JavaScript that give the same answers. Which dialect core adopts, and how it relates to the validator core uses for component props, is open. So is its PHP validator's license: it builds on opis/json-schema, which is Apache-2.0, and Portable Schema's README says core would need a GPLv2-compatible base.
 
 ## Where the parts land {#where-the-parts-land}
 
@@ -20,7 +20,7 @@ Some rules depend on what is stored now, such as a choice list that narrows when
 
 ## A module's own data beside another's {#beside}
 
-How a module adds its own data to another module's thing without changing that thing's operations. The direction explored: a form combines resources, each keeps its own contract, and a declared relation says which belongs to which ([Structures](../path/structures.md#beside)).
+How a module adds its own data to another module's thing without changing that thing's operations. The direction explored: a form combines resources, each keeps its own contract, and a declared relation says which belongs to which ([Structures](../concepts/structures.md#beside)).
 
 ## Changing a rule the owner declared {#owner-rules}
 

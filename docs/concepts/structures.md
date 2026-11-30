@@ -8,16 +8,16 @@ A structure describes a thing's data: each key, its type, its allowed values and
 
 ## How a structure is made
 
-A module declares in Portable Schema the keys it owns. Until it does, a structure is read from the definitions core already builds: config schema, and field definitions for fields. Reading needs no new system, and the [groundwork](groundwork.md) would let it read more.
+A module declares in Portable Schema the keys it owns. Until it does, a structure is read from the definitions core already builds: config schema, and field definitions for fields. Reading needs no new system, and the [groundwork](../path/groundwork.md) would let it read more.
 
 ### Declared in Portable Schema {#declared-in-code}
 
 This is how a module converts its own settings, and how core's common settings forms would be converted ahead of time. Each key carries its title, description, default and checks, written with a builder that produces JSON Schema.
 
-As an example, take a settings page for a newsletter: a sender name, a sender email, how often it goes out and how many recipients one send reaches. [`surface_examples_first`](https://git.drupalcode.org/project/surface/-/tree/b6564983/modules/surface_examples_first), an example module in the proof of concept, declares it this way:
+As an example, these are four of the keys of core's site information settings, as [`surface_examples_site`](https://git.drupalcode.org/project/surface/-/tree/b6564983/modules/surface_examples_site) declares them. It is an example module in the proof of concept that plays core converting its own settings:
 
 ```php
---8<-- "modules/surface_examples_first/src/Resource/NewsletterResource.php:37:63"
+--8<-- "modules/surface_examples_site/src/Resource/SiteInformationResource.php:67:94"
 ```
 
 A declared key is checked against the config schema at its path, so it can only narrow what config schema allows, and config schema keeps being read and written as today. Portable Schema is meant to eventually succeed Typed Data and config schema as the way data is described. That is a long way off.
@@ -54,7 +54,7 @@ The form draws a password field that keeps the stored value when left empty, the
 
 ### Another module
 
-A module adds its own keys to another module's structure in an alter class. It may narrow the owner's rules, never widen them. Its keys are stored under `third_party_settings.<module>`, so the owner's storage and schema never need to know them. Config entities already have this place; [step 3](index.md) gives it to simple config.
+A module adds its own keys to another module's structure in an alter class. It may narrow the owner's rules, never widen them. Its keys are stored under `third_party_settings.<module>`, so the owner's storage and schema never need to know them. Config entities already have this place, and simple config would get it ([the path into core](../path/index.md)).
 
 As an example, `surface_examples` has settings for an event registration, with a title and a capacity. A second module, [`surface_examples_compliance`](https://git.drupalcode.org/project/surface/-/tree/b6564983/modules/surface_examples_compliance), stands in for a contributed one that extends it: it adds an event license, limits the capacity to 100 without one, and rewords the title's label. Its alter names the registration's class, `RegistrationStep3Resource`:
 
@@ -75,3 +75,7 @@ Data with its own id, storage or permission, such as meta tags, a URL alias or P
 
 !!! question "TBD"
     The direction: the module declares a resource of its own that belongs to the other one, and a form combines both resources on one page, each with its own contract. Not built yet; see the [open question](../open/index.md#beside).
+
+---
+
+Structures are step 1 of the [path into core](../path/index.md).

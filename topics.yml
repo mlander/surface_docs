@@ -79,7 +79,7 @@ topics:
     title: The structure
     package: structures
     destination: core-1
-    page: path/structures.md
+    page: concepts/structures.md
     maturity: null
     evidence:
       - 'Code: module/src/Structure, module/src/Contract/Schemas.php, module/src/SurfaceBuilder.php, module/src/Resource/StructureInterface.php'
@@ -92,7 +92,7 @@ topics:
     title: Structures read from config schema
     package: structures
     destination: core-1
-    page: path/structures.md#read-from-config-schema
+    page: concepts/structures.md#read-from-config-schema
     maturity: null
     evidence:
       - 'Code: module/src/Reader/ConfigSchemaReader.php, module/src/Variants/ConfigSchemaTypes.php'
@@ -106,7 +106,7 @@ topics:
     title: Structures read from field definitions
     package: structures
     destination: core-1
-    page: path/structures.md#read-from-field-definitions
+    page: concepts/structures.md#read-from-field-definitions
     maturity: null
     evidence:
       - 'Code: module/src/Reader/TypedDataReader.php, module/src/DefinitionMetadata.php, module/src/Resource/ComputesValueInterface.php'
@@ -119,7 +119,7 @@ topics:
     title: Declaring a structure in code
     package: structures
     destination: core-1
-    page: path/structures.md#declared-in-code
+    page: concepts/structures.md#declared-in-code
     maturity: null
     evidence:
       - 'Code: module/src/SurfaceBuilder.php, module/src/Attribute, module/src/Resource/DeclaresByProperties.php, module/src/Entry.php'
@@ -132,7 +132,7 @@ topics:
     title: Keys that depend on another key's value
     package: structures
     destination: core-1
-    page: path/structures.md#variants
+    page: concepts/structures.md#variants
     maturity: null
     evidence:
       - 'Code: module/src/Variants.php, module/src/Variants, module/src/Contract/Conditionals.php'
@@ -145,7 +145,7 @@ topics:
     title: Choices that depend on the site
     package: structures
     destination: core-1
-    page: path/structures.md#choices
+    page: concepts/structures.md#choices
     maturity: null
     evidence:
       - 'Code: module/src/Options (OptionSet, OptionsProvider, SurfaceOptionsResolverManager)'
@@ -158,7 +158,7 @@ topics:
     title: Secret values
     package: structures
     destination: open
-    page: path/structures.md#secrets
+    page: concepts/structures.md#secrets
     maturity: null
     evidence:
       - 'Code: module/src/Contract/Secrets.php, module/src/Staging/StagedSecrets.php, module/src/Storage/SodiumSecretCodec.php'
@@ -173,7 +173,7 @@ topics:
     title: The resource
     package: resources
     destination: core-2
-    page: path/resources-operations.md
+    page: concepts/resources-operations.md
     maturity: null
     evidence:
       - 'Code: module/src/Resource (ResourceInterface, ResourceBuild), module/src/Plugin, module/src/Surface.php'
@@ -186,7 +186,7 @@ topics:
     title: The operation
     package: resources
     destination: core-2
-    page: path/resources-operations.md#operations
+    page: concepts/resources-operations.md#operations
     maturity: null
     evidence:
       - 'Code: module/src/Operation (OperationRunner, Refusal, Door), module/src/Resource/OperationContext.php'
@@ -199,7 +199,7 @@ topics:
     title: Access and permissions
     package: resources
     destination: core-2
-    page: path/resources-operations.md#access
+    page: concepts/resources-operations.md#access
     maturity: null
     evidence:
       - 'Code: module/src/Access (OperationGate, OperationAccessCheck), module/src/SurfaceAccess.php, module/src/Resource/AccessAnswer.php'
@@ -212,7 +212,7 @@ topics:
     title: One validation for every way in
     package: resources
     destination: core-2
-    page: path/resources-operations.md#validation
+    page: concepts/resources-operations.md#validation
     maturity: null
     evidence:
       - 'Code: module/src/Validation, module/src/Pipeline, module/src/Contract/ConstraintKeywords.php'
@@ -225,7 +225,7 @@ topics:
     title: Storage stays where it is
     package: resources
     destination: core-2
-    page: path/resources-operations.md#storage
+    page: concepts/resources-operations.md#storage
     maturity: null
     evidence:
       - 'Code: module/src/Storage, module/src/Resource/ResourceStorageInterface.php, module/src/Reference/ReferenceStorageLayout.php'
@@ -240,7 +240,7 @@ topics:
     title: Adding to and narrowing another module's description
     package: structures
     destination: core-3
-    page: path/structures.md#another-module
+    page: concepts/structures.md#another-module
     maturity: null
     evidence:
       - 'Code: module/src/Resource/BlueprintAdditionsInterface.php, module/src/Refinement, module/src/SurfaceRefinerInterface.php, module/src/Contract/Conditionals.php'
@@ -253,7 +253,7 @@ topics:
     title: A module's own data beside another module's
     package: structures
     destination: open
-    page: path/structures.md#beside
+    page: concepts/structures.md#beside
     maturity: null
     evidence:
       - 'drupal_7_13/design-resources-beside.md: direction accepted by the user 2026-11-16, "Nothing here is built"'
@@ -267,7 +267,7 @@ topics:
     title: The served contract
     package: portable-schema
     destination: core-2
-    page: path/portable-schema.md#served
+    page: concepts/portable-schema.md#served
     maturity: null
     evidence:
       - 'Code: module/src/Contract/ContractEmitter.php, ServedContract.php, ContractBaselines.php, ContractDiff.php, module/src/Controller'
@@ -280,7 +280,7 @@ topics:
     title: The extension keywords
     package: portable-schema
     destination: open
-    page: path/portable-schema.md#extension-keywords
+    page: concepts/portable-schema.md#extension-keywords
     maturity: null
     evidence:
       - 'Code: module/src/Contract/PortableKeywords.php, KeywordWriter.php, KeywordRules.php, PortableUi.php, PortableLinks.php, Keywords'
@@ -295,7 +295,7 @@ topics:
     title: Forms read from the description
     package: resources
     destination: core-4
-    page: path/resources-operations.md#forms
+    page: concepts/resources-operations.md#forms
     maturity: null
     evidence:
       - 'Code: module/src/Form (SurfaceFormBuilder, SurfaceOperationForm, Refreshing, Extracting)'
@@ -308,7 +308,7 @@ topics:
     title: Widgets for generated forms
     package: resources
     destination: core-4
-    page: path/resources-operations.md#widgets
+    page: concepts/resources-operations.md#widgets
     maturity: null
     evidence:
       - 'Code: module/src/Widget (SurfaceWidgetBase, SurfaceWidgetManager, ChoiceWidgetBase), module/src/Contract/WidgetChoice.php'
@@ -336,7 +336,7 @@ topics:
     title: HTTP and OpenAPI
     package: resources
     destination: open
-    page: path/resources-operations.md#http
+    page: concepts/resources-operations.md#http
     maturity: null
     evidence:
       - 'Code: module/modules/surface_http, module/modules/surface_openapi'

@@ -59,6 +59,10 @@ Change a level in its own commit, with the reason in the message.
 6. **What stays as it is.**
 7. **Try it.**
 
+### A concept (`docs/concepts/`)
+
+What it is and what it can say, with core's site information settings as the running example. Steps, core's status and release policy belong under `docs/path/`.
+
 ### A part of the core path (`docs/path/`)
 
 1. **What it is**, in two sentences.

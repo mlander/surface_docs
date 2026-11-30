@@ -7,6 +7,8 @@ Reads topics.yml once, then:
   It says nothing about whether an idea is settled; every idea is still
   open;
 - replaces the line `<!-- board -->` with the table of every talking point;
+- writes a page at each address a page has moved from, which sends the
+  reader on to the new one;
 - fails the build when a page names a topic that topics.yml does not list,
   or a topic carries a level or destination that is not defined.
 """
@@ -19,6 +21,13 @@ import yaml
 from mkdocs.exceptions import PluginError
 
 _DATA: dict = {}
+
+# Addresses that moved, old to new, relative to the site.
+_MOVED = {
+    "path/structures/": "concepts/structures/",
+    "path/resources-operations/": "concepts/resources-operations/",
+    "path/portable-schema/": "concepts/portable-schema/",
+}
 
 
 def _load(config) -> dict:
@@ -126,3 +135,18 @@ def on_page_markdown(markdown, page, config, files):
     if reviewed:
         markdown = _under_title(markdown, _human_reviewed(reviewed))
     return markdown
+
+
+def on_post_build(config):
+    for old, new in _MOVED.items():
+        directory = os.path.join(config.site_dir, old)
+        target = os.path.relpath(new, old).rstrip("/") + "/"
+        os.makedirs(directory, exist_ok=True)
+        with open(os.path.join(directory, "index.html"), "w", encoding="utf-8") as handle:
+            handle.write(
+                "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>Moved</title>"
+                f'<link rel="canonical" href="{target}">'
+                f'<script>location.replace("{target}" + location.hash)</script>'
+                f'<meta http-equiv="refresh" content="0; url={target}"></head>'
+                f'<body><a href="{target}">This page moved.</a></body></html>\n'
+            )

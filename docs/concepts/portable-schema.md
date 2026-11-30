@@ -8,12 +8,30 @@ Portable Schema is how a [structure](structures.md) is written down and served. 
 
 ## A served contract {#served}
 
-A client that wants to send a valid write should learn the rules before it sends, not by being refused. Today core's serialization module describes what a normalizer outputs, and nothing describes what an operation on a config object or an entity accepts. Each operation from [step 2](resources-operations.md) serves a schema of what it accepts, composed from the keys its module declares and the ones that are read. A Tool API tool, a headless form and the OpenAPI document then read the same schema.
+A client that wants to send a valid write should learn the rules before it sends, not by being refused. Today core's serialization module describes what a normalizer outputs, and nothing describes what an operation on a config object or an entity accepts. Each [operation](resources-operations.md) serves a schema of what it accepts, composed from the keys its module declares and the ones that are read. A Tool API tool, a headless form and the OpenAPI document then read the same schema.
 
-As an example, this is the schema of one operation: saving the settings page of an example newsletter, whose keys [Structures](structures.md#declared-in-code) shows as PHP. It is plain JSON Schema with one extension keyword, `portable-check`, naming the `Email` constraint the server also runs:
+As an example, these are two keys in the document for saving core's site information settings, whose PHP is on [Structures](structures.md#declared-in-code). They are plain JSON Schema with one extension keyword, `portable-check`, naming a constraint the server also runs:
 
 ```json
---8<-- "tests/fixtures/contracts/first.newsletter.json:27:74"
+"mail": {
+  "title": "Email address",
+  "description": "The From address in automated emails sent during registration and new password requests, and other notifications. (Use an address ending in your site's domain to help prevent this email being flagged as spam.)",
+  "type": "string",
+  "format": "email",
+  "portable-check": {
+    "drupal:Email": {}
+  }
+},
+"front_page": {
+  "title": "Default front page",
+  "description": "Specify a relative URL to display as the front page.",
+  "type": "string",
+  "pattern": "^/",
+  "default": "/user/login",
+  "portable-check": {
+    "drupal:ValidPath": {}
+  }
+}
 ```
 
 The served contract is never stricter than the validation that judges the write: what validation accepts, the schema accepts. Where a rule cannot be stated as a keyword, the schema stays wider and names the rule for the server to check. Tests run each example's accepted and refused values through validation and through a standard JSON Schema validator.
@@ -42,3 +60,7 @@ Plain JSON Schema keywords come first. Most of what core's definitions cannot sa
 
 !!! question "TBD"
     Which dialect core adopts, and how its validators relate to the one core uses for component props, is an [open question](../open/index.md#schema-language).
+
+---
+
+Portable Schema is step 1 of the [path into core](../path/index.md).

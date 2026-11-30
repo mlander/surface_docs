@@ -4,10 +4,10 @@ The proof of concept works from end to end, but core does not take it as one pie
 
 ## The sequence
 
-1. **Portable Schema** ([Structures](structures.md), [Portable Schema](portable-schema.md)). The builder a module declares its keys with, and the validators that check values against them. Keys a module does not own are read from config schema and field definitions. A module describes the data it owns once, and PHP and JavaScript check it by the same rules.
-2. **Operations for simple config** ([Resources and operations](resources-operations.md)). A config object gets named operations beside its form(s), each with a permission, and a write through one is validated. Each serves one document of what it accepts, never stricter than the validation that judges the write. From it come a Tool API tool, an HTTP endpoint with its OpenAPI description, and a Drush command, all with one set of checks.
-3. **Another module's keys** ([Structures](structures.md#another-module)). A place in a simple config object for another module's keys, as config entities have third-party settings. A module adds its own setting to another module's settings, under the same checks.
-4. **Generated forms, when wanted** ([Forms](resources-operations.md#forms)). A form drawn from the same description, which a module adopts at its own pace. The hand-written form can then go.
+1. **Portable Schema** ([Structures](../concepts/structures.md), [Portable Schema](../concepts/portable-schema.md)). The builder a module declares its keys with, and the validators that check values against them. Keys a module does not own are read from config schema and field definitions. A module describes the data it owns once, and PHP and JavaScript check it by the same rules.
+2. **Operations for simple config** ([Resources and operations](../concepts/resources-operations.md)). A config object gets named operations beside its form(s), each with a permission, and a write through one is validated. Each serves one document of what it accepts, never stricter than the validation that judges the write. From it come a Tool API tool, an HTTP endpoint with its OpenAPI description, and a Drush command, all with one set of checks.
+3. **Another module's keys** ([Structures](../concepts/structures.md#another-module)). A place in a simple config object for another module's keys, as config entities have third-party settings. A module adds its own setting to another module's settings, under the same checks.
+4. **Generated forms, when wanted** ([Forms](../concepts/resources-operations.md#forms)). A form drawn from the same description, which a module adopts at its own pace. The hand-written form can then go.
 
 Nothing asks Form API to change before step 4.
 
