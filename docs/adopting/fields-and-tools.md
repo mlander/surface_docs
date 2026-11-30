@@ -111,13 +111,15 @@ The proof of concept cannot change the address module, so a subclass of `Address
 
 The operations become `surface:field.instance:create`, `surface:field.instance:reuse` and `surface:field.instance:update`, with no tool class written. The label's description is the same in all three, from one line of `defineInputs()`. A change to the structure, such as a reworded description or another field type's settings, reaches all three at once, because none holds a copy.
 
-## Before and after: adding an address field {#compared}
+## Before and after: what a tool can read {#compared}
 
-Both tools add an address field that already exists to another bundle. Say the caller, such as an AI agent, wants three things from the new field: only the United States and Canada, a required organization, and a hidden last name. Before it calls a tool, all it has is the tool's input schema. Below is what each tool's schema tells it, and what it can send. The proof of concept's [comparison test](https://git.drupalcode.org/project/surface/-/blob/b6564983/modules/surface_examples_field/COMPARISON.md) generates both schemas.
+A tool can tell its caller only what it can read itself. The difference here is what there is to read about the address settings, not which tool reads it.
 
-### Before: `tool_belt:field_add`
+Say the caller, such as an AI agent, wants three things from an address field: only the United States and Canada, a required organization, and a hidden last name. Before it calls a tool, all it has is the tool's input schema. The proof of concept's [comparison test](https://git.drupalcode.org/project/surface/-/blob/b6564983/modules/surface_examples_field/COMPARISON.md) generates both schemas below.
 
-Tool Belt builds the settings input from config schema, which describes how the settings are stored. For the overrides, it tells the caller this:
+### Before: config schema
+
+Config schema is the only description of the settings a tool can read, and it describes how they are stored. `tool_belt:field_add` builds its settings input from it, so for the overrides it tells the caller this:
 
 ```json
 --8<-- "modules/surface_examples_field/COMPARISON.md:611:640"
@@ -132,11 +134,11 @@ That is a list of objects, each with one string named `override`. It does not sa
 }
 ```
 
-Nothing in it says that the organization is required and the last name hidden.
+Nothing in it says that the organization is required and the last name hidden. Redesigning the tool would not change that. The property names, the three values and the country list are in the PHP that builds the settings form, so a tool could do better only by writing them out again, for each field type.
 
-### After: `surface:field.instance:reuse`
+### After: the declared structure
 
-The settings input is the structure the address field type declares. For the overrides, it tells the caller this (the first two of twelve properties):
+The address field type declares its settings as a structure, and any tool can read it, a hand-written one too. `surface:field.instance:reuse` does, so for the overrides it tells the caller this (the first two of twelve properties):
 
 ```json
 --8<-- "modules/surface_examples_field/COMPARISON.md:350:389"
@@ -155,7 +157,7 @@ Each address property is named and labeled, with the three values it takes. The 
 
 ### What changes for the caller
 
-| The caller needs to know | Before | After |
+| The caller needs to know | From config schema | From the structure |
 |---|---|---|
 | Which address property an override is for | Not described | Twelve named properties, each with its label |
 | What an override may be | Any string | `hidden`, `optional` or `required` |
@@ -164,4 +166,4 @@ Each address property is named and labeled, with the three values it takes. The 
 | What each setting does | Filler text: "The input definition for Override" | A description of the setting |
 | Whether to use `fields` | Offered like any other key. It is deprecated, and when set it overrules `field_overrides` | Not offered |
 
-After, the same rules are checked when the call is made. A key the settings do not declare, such as `country_code` among the overrides, is refused by name, and nothing is created.
+The structure's rules are also what checks the call, and the same structure draws Field UI's form and checks a call over HTTP or Drush. A key the settings do not declare, such as `country_code` among the overrides, is refused by name, and nothing is created.
