@@ -1,3 +1,7 @@
+---
+human_reviewed: 2026-11-30
+---
+
 # What contrib sees
 
 Nothing changes for a contributed module until it, or the module whose data it uses, chooses to adopt. No API is removed or deprecated, stored config does not change, and form alters keep working on every hand-written form.
