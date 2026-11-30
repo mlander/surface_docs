@@ -100,22 +100,57 @@ The proof of concept cannot change the address module, so a subclass of `Address
 
 The operations become `surface:field.instance:create`, `surface:field.instance:reuse` and `surface:field.instance:update`, with no tool class written. The label's description is the same in all three, from one line of `defineInputs()`. A change to the structure, such as a reworded description or another field type's settings, reaches all three at once, because none holds a copy.
 
-## Compared with `field_add`
+## Before and after: adding an address field {#compared}
 
-Both documents are the settings input for adding an address field, as Tool API's serializer hands it to a client. The proof of concept's [comparison test](https://git.drupalcode.org/project/surface/-/blob/b6564983/modules/surface_examples_field/COMPARISON.md) generates them.
+Both tools add an address field that already exists to another bundle. Say the caller, such as an AI agent, wants three things from the new field: only the United States and Canada, a required organization, and a hidden last name. Before it calls a tool, all it has is the tool's input schema. Below is what each tool's schema tells it, and what it can send. The proof of concept's [comparison test](https://git.drupalcode.org/project/surface/-/blob/b6564983/modules/surface_examples_field/COMPARISON.md) generates both schemas.
 
-Tool Belt's `field_add`, read from config schema, the whole `field_overrides` key:
+### Before: `tool_belt:field_add`
+
+Tool Belt builds the settings input from config schema, which describes how the settings are stored. For the overrides, it tells the caller this:
 
 ```json
 --8<-- "modules/surface_examples_field/COMPARISON.md:611:640"
 ```
 
-An array of objects with one `override` string each, and nowhere to say which address property it overrides. The deprecated `fields` key is offered as an ordinary one.
+That is a list of objects, each with one string named `override`. It does not say which address property an override is for, or what the string may be. Address stores the property as the list's key, and config schema does not describe a list's keys. Following this schema, the closest the caller gets, as `settings`, is:
 
-`surface:field.instance:reuse`, the start of the same key:
+```json
+{
+  "available_countries": ["US", "CA"],
+  "field_overrides": [{"override": "required"}, {"override": "hidden"}]
+}
+```
+
+Nothing in it says that the organization is required and the last name hidden.
+
+### After: `surface:field.instance:reuse`
+
+The settings input is the structure the address field type declares. For the overrides, it tells the caller this (the first two of twelve properties):
 
 ```json
 --8<-- "modules/surface_examples_field/COMPARISON.md:350:389"
 ```
 
-Twelve named properties, each with its label and the three values it takes. The country and language lists are the site's. The deprecated key is gone. A key the settings do not declare, such as `country_code`, is refused by name, and nothing is created.
+Each address property is named and labeled, with the three values it takes. The caller sends what it wants, as `settings`:
+
+```json
+{
+  "available_countries": ["US", "CA"],
+  "field_overrides": {"organization": "required", "familyName": "hidden"}
+}
+```
+
+`storedAs` then writes it the way the address module stores it today.
+
+### What changes for the caller
+
+| The caller needs to know | Before | After |
+|---|---|---|
+| Which address property an override is for | Not described | Twelve named properties, each with its label |
+| What an override may be | Any string | `hidden`, `optional` or `required` |
+| Which countries it may list | Any string | The country list, by code |
+| Which languages it may choose | Any string | The site's languages |
+| What each setting does | Filler text: "The input definition for Override" | A description of the setting |
+| Whether to use `fields` | Offered like any other key. It is deprecated, and when set it overrules `field_overrides` | Not offered |
+
+After, the same rules are checked when the call is made. A key the settings do not declare, such as `country_code` among the overrides, is refused by name, and nothing is created.
