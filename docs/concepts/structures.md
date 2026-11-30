@@ -80,13 +80,6 @@ As an example, `surface_examples` has settings for an event registration, with a
 
 The registration's class is unchanged and does not know the second module exists. Today a form alter changes one form and nothing else that takes the same values, and `hook_config_schema_info_alter()` can loosen any module's rule with no record of who did. Here one alter reaches every way in, and every narrowing is checked. [What contrib sees](../adopting/contrib.md#alter) compares the two.
 
-### Beside
-
-Data with its own id, storage or permission, such as meta tags, a URL alias or Paragraphs' children, does not fit inside another module's structure: adding its keys there would change the owner's contract for every caller.
-
-!!! question "TBD"
-    The direction: the module declares a resource of its own that belongs to the other one, and a form combines both resources on one page, each with its own contract. Not built yet; see the [open question](../open/index.md#beside).
-
 ---
 
 Structures are step 1 of the [path into core](../path/index.md).

@@ -20,7 +20,7 @@ Some rules depend on what is stored now, such as a choice list that narrows when
 
 ## A module's own data beside another's {#beside}
 
-How a module adds its own data to another module's thing without changing that thing's operations. The direction explored: a form combines resources, each keeps its own contract, and a declared relation says which belongs to which ([Structures](../concepts/structures.md#beside)).
+How a module adds its own data to another module's thing without changing that thing's operations. The direction explored: a form combines resources, each keeps its own contract, and a declared relation says which belongs to which.
 
 ## Changing a rule the owner declared {#owner-rules}
 

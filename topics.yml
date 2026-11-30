@@ -253,7 +253,7 @@ topics:
     title: A module's own data beside another module's
     package: structures
     destination: open
-    page: concepts/structures.md#beside
+    page: open/index.md#beside
     maturity: null
     evidence:
       - 'drupal_7_13/design-resources-beside.md: direction accepted by the user 2026-11-16, "Nothing here is built"'
