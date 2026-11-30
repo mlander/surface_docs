@@ -46,7 +46,7 @@ Core's branding block is not touched. The resource's served schema shows what is
 
 The types and labels come from config schema, the defaults from `defaultConfiguration()`. The labels and descriptions in `blockForm()` are not read, because they live in PHP that nothing else can read. That is enough to place the block and check its settings.
 
-On the test site the block layout offers 16 plugins. One declares its structure, and 15 are read from config schema, each named by the schema it came from:
+An example of what the list of block plugins might look like. `surface_component` declares its structure; each of the others is read from config schema, and names the schema it came from:
 
 ```json
 --8<-- "tests/fixtures/block-placement/block.placement.create.full.json:186:208"
