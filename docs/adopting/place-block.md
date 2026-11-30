@@ -46,21 +46,23 @@ Core's branding block is not touched. The resource's served schema shows what is
 
 The types and labels come from config schema, the defaults from `defaultConfiguration()`. The labels and descriptions in `blockForm()` are not read, because they live in PHP that nothing else can read. That is enough to place the block and check its settings.
 
-An example of what the list of block plugins might look like. `surface_component` declares its structure; each of the others is read from config schema, and names the schema it came from:
+An example of what the list of block plugins might look like. `surface_component`, explained [below](#component-block), declares its structure; each of the others is read from config schema, and names the schema it came from:
 
 ```json
 --8<-- "tests/fixtures/block-placement/block.placement.create.full.json:186:208"
 ```
 
-## A block that declares its structure
+## A block that declares its structure {#component-block}
 
-The component block embeds a single-directory component. Its config schema cannot say what the props are, because which components exist depends on the site:
+As an example, take a block that lets a site builder place a component. They choose one of the site's [single-directory components](https://www.drupal.org/docs/develop/theming-drupal/using-single-directory-components), such as a card or a banner, and fill in its props and slots. The proof of concept has such a block, `surface_component`, in its example module [`surface_examples_component_block`](https://git.drupalcode.org/project/surface/-/tree/b6564983/modules/surface_examples_component_block).
+
+Each component has its own props and slots, and which components exist depends on the site. Config schema written with the block cannot list them, so it leaves both unchecked:
 
 ```yaml
 --8<-- "modules/surface_examples_component_block/config/schema/surface_examples_component_block.schema.yml"
 ```
 
-So the plugin declares a structure in which each component's props depend on the component chosen:
+So the plugin declares a structure in which the props and slots depend on the component chosen:
 
 ```php
 --8<-- "modules/surface_examples_component_block/src/Structure/ComponentBlockStructure.php:34:51"
