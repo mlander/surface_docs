@@ -56,7 +56,7 @@ The keys are declared once, in `defineInputs()`, and every operation reads them.
 --8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:144:201"
 ```
 
-`settings` depends on `field_type`. A field type whose module declares a settings class uses it. Every other field type has its settings read from its config schema, `field.field_settings.<field type>`, so the Tool API tools can add any field Field UI can.
+`settings` depends on `field_type`. A field type that declares its settings structure uses it. Every other field type has its settings read from its config schema, `field.field_settings.<field type>`, so the Tool API tools can add any field Field UI can.
 
 ## The storage, a resource of its own {#field-storage}
 
@@ -73,18 +73,28 @@ Field UI's edit form changes a field and its storage on one page, and that page 
 
 ## The address settings
 
-`surface_examples_address` declares the address settings once, as a structure: a group of keys the field holds, with no identity, storage or operations of its own:
+The settings belong to the address field type, `AddressItem`, where `fieldSettingsForm()` and `defaultFieldSettings()` are today. This example plays the address module converting its own class, which becomes its own structure: a group of keys the field holds, with no identity, storage or operations of its own:
 
 ```php
 #[Structure('field.settings.address', storedAs: AddressStoredAs::class)]
---8<-- "modules/surface_examples_address/src/Resource/AddressFieldSettingsResource.php:47:47"
-final class AddressFieldSettingsStructure implements StructureInterface {
---8<-- "modules/surface_examples_address/src/Resource/AddressFieldSettingsResource.php:49:77"
+#[UsesStructure]
+class AddressItem extends FieldItemBase implements AddressInterface, FieldSurfaceProviderInterface, StructureInterface {
+
+  use SurfaceFieldTypeTrait;
+
+  // The columns, the properties and the accessors are left out.
+
+--8<-- "modules/surface_examples_address/src/Resource/AddressFieldSettingsResource.php:50:77"
 ```
 
-The `#[Variant]` attribute says: when `field_type` is `address`, the field resource's `settings` are this. The field resource never names the address module, and the address module is not changed. Field UI's address settings form is drawn from the same class.
+The trait draws Field UI's settings form from those keys, in place of `fieldSettingsForm()`. The field resource reads the same structure off the field type: when `field_type` is `address`, its `settings` are this, as [Placing a block](place-block.md) reads a block plugin's. Neither module names a class of the other.
 
 The address module does not store these settings the way a caller sends them. It stores the list of countries as a map of each code to itself, and wraps each override in an array of its own. `storedAs` names the class that turns one into the other, `toStored()` and `fromStored()`. Whatever holds the structure applies it, so Field UI and the field's operations store the same values.
+
+The proof of concept cannot change the address module, so a subclass of `AddressItem` carries the structure, swapped in with `hook_field_info_alter()`.
+
+!!! question "TBD"
+    A field type also has storage settings. `#[UsesStructure]` names its field settings; how a field type declares the other set is open.
 
 ## Three Tool API tools whose inputs agree
 
