@@ -110,4 +110,4 @@ Field widgets are not changed. A generated form chooses its own elements from ea
 
 ---
 
-Operations are step 2 of the [path into core](../path/index.md), and generated forms are step 4.
+Operations are step 2 of the [path into core](../path/index.md), and generated forms are step 3.

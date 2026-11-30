@@ -1,6 +1,6 @@
 # Stays in the proof of concept
 
-These parts work and help prove the rest, but none of the four steps needs them. They are not proposed for core now.
+These parts work and help prove the rest, but none of the three steps needs them. They are not proposed for core now.
 
 ## Staging
 

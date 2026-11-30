@@ -15,10 +15,10 @@ A person sets each level; automated reviews and test counts are only evidence fo
 
 ## Where it is headed
 
-- **Core, step 1 to 4.** At that step of the [path into core](../path/index.md).
+- **Core, step 1 to 3.** At that step of the [path into core](../path/index.md).
 - **Core, groundwork.** Headed for core alongside the steps; neither waits for the other.
 - **Stays in the proof of concept.** Working, but not proposed for core.
-- **Later.** Proposed for core after the four steps, once a question is settled.
+- **Later.** Proposed for core after the three steps, once a question is settled.
 - **Not decided.**
 
 The two marks are separate because they answer different questions: staging is working code not headed for core, while the Typed Data changes are headed for core and not yet written as core patches.

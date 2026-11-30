@@ -29,8 +29,6 @@ destinations:
     label: Core, step 2
   core-3:
     label: Core, step 3
-  core-4:
-    label: Core, step 4
   poc:
     label: Stays in the proof of concept
   later:
@@ -239,7 +237,7 @@ topics:
   - slug: narrowing
     title: Adding to and narrowing another module's description
     package: structures
-    destination: core-3
+    destination: core-2
     page: concepts/structures.md#another-module
     maturity: null
     evidence:
@@ -294,7 +292,7 @@ topics:
   - slug: generated-forms
     title: Forms read from the description
     package: resources
-    destination: core-4
+    destination: core-3
     page: concepts/resources-operations.md#forms
     maturity: null
     evidence:
@@ -307,7 +305,7 @@ topics:
   - slug: widgets
     title: Widgets for generated forms
     package: resources
-    destination: core-4
+    destination: core-3
     page: concepts/resources-operations.md#widgets
     maturity: null
     evidence:
