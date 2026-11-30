@@ -71,11 +71,7 @@ Until the owner reaches rung 3 the module keeps both, the form alter and the cla
 
 Rung 3 is optional, and its cost arrives one owner at a time. Core's policy allows form arrays to change in a minor release ([frontend backward compatibility](https://www.drupal.org/about/core/policies/core-change-policies/frontend-bc-policy#render-arrays)), and core would move its own forms one at a time.
 
-Settings and checks move to an alter of the resource, as above. The generated form draws them with the owner's keys, so the form alter for them can go. What is cosmetic stays a form alter, on the generated form's id, which comes from its route name. This is the method that builds it, on the proof of concept's generated form class:
-
-```php
---8<-- "src/Form/SurfaceOperationForm.php:374:379"
-```
+Settings and checks move to an alter of the resource, as above. The generated form draws them with the owner's keys, so the form alter for them can go. Form alters can still change how the generated form looks, such as its markup, or add a message or a redirect.
 
 ## A module that copies another module's definitions
 
