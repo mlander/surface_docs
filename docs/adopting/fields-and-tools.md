@@ -19,15 +19,33 @@ The field resource is declared once, for every field type; in core it would sit 
 The three operations are methods on the class. A method's parameters are what the caller names up front: the entity type and the bundle, and for `reuse` and `update` the field too:
 
 ```php
---8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:67:79"
+--8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:67:74"
+    return new OperationContext('create', creates: TRUE, known: [
+      'entity_type' => $entity_type,
+      'bundle' => $bundle,
+    ]);
+  }
 ```
 
 ```php
---8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:91:103"
+--8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:91:96"
+    omits: ['storage'],
+--8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:97:98"
+    return self::create($entity_type, $bundle)
+      ->withId('reuse')
+      ->withKnown(['field_name' => $field_name]);
+  }
 ```
 
 ```php
---8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:111:118"
+--8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:111:112"
+    description: new TranslatableMarkup('Changes a field, named by its entity type, bundle and machine name, which stay as they are.'),
+--8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:114:114"
+    omits: ['storage'],
+--8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:115:116"
+    return self::reuse($entity_type, $bundle, $field_name)
+      ->withId('update', creates: FALSE);
+  }
 ```
 
 Each asks `administer %entity_type fields`, the permission Field UI already defines for each entity type. `%entity_type` is filled from the operation's `$entity_type` parameter, which `create()` hands on as a known value: adding a field to a content type asks `administer node fields`. Each Tool API tool takes `entity_type` as an input of its own, beside the field's values.
@@ -46,20 +64,27 @@ A field's storage is shared by every bundle that uses the field: how many values
 
 `create` takes a `storage` as well, because a field cannot exist without one. One call writes both, the storage first. `Schema::of('field.storage')` points at the storage resource, so its keys and checks are declared once.
 
+`reuse` and `update` leave it out with `omits: ['storage']`, so a call that names one bundle's field cannot change the storage other bundles share. The field's read leaves it out too and keeps the keys that name it, so what a read returns can be sent back to `update`.
+
 Field UI's edit form changes a field and its storage on one page. A generated form would do the same by drawing both update operations, each as its own section with its own contract, behind one save button.
 
 !!! question "TBD"
-    In the proof of concept, `reuse` and `update` also take `storage`, so a call on one bundle's field can change the storage other bundles share. The direction is to leave it to `field.storage`. A generated form can already draw several resources as steps that end in one save. Drawing them as sections of one page, as Field UI does, is not built, and neither is deleting a field. Core deletes a storage with its last field, so the storage resource needs no delete of its own.
+    A generated form can already draw several resources as steps that end in one save. Drawing them as sections of one page, as Field UI does, is not built, and neither is deleting a field. Core deletes a storage with its last field, so the storage resource needs no delete of its own.
 
 ## The address settings
 
-`surface_examples_address` declares the address settings once:
+`surface_examples_address` declares the address settings once, as a structure: a group of keys the field holds, with no identity, storage or operations of its own:
 
 ```php
---8<-- "modules/surface_examples_address/src/Resource/AddressFieldSettingsResource.php:46:77"
+#[Structure('field.settings.address', storedAs: AddressStoredAs::class)]
+--8<-- "modules/surface_examples_address/src/Resource/AddressFieldSettingsResource.php:47:47"
+final class AddressFieldSettingsStructure implements StructureInterface {
+--8<-- "modules/surface_examples_address/src/Resource/AddressFieldSettingsResource.php:49:77"
 ```
 
 The `#[Variant]` attribute says: when `field_type` is `address`, the field resource's `settings` are this. The field resource never names the address module, and the address module is not changed. Field UI's address settings form is drawn from the same class.
+
+The address module does not store these settings the way a caller sends them. It stores the list of countries as a map of each code to itself, and wraps each override in an array of its own. `storedAs` names the class that turns one into the other, `toStored()` and `fromStored()`. Whatever holds the structure applies it, so Field UI and the field's operations store the same values.
 
 ## Three Tool API tools whose inputs agree
 
