@@ -103,7 +103,7 @@ Core's add-block route can point at the create operation's form. The plugin and 
 The two requirements bound the path values a route may put into the form. The proof of concept tests this swap on core's own route.
 
 !!! question "TBD"
-    Core's edit and delete routes name the block `{block}`, and the operations take `$id`. A route cannot yet map a path variable onto an operation parameter of another name, so those two routes are not swapped. The class and key names are the proof of concept's; core's are open.
+    Core's edit and delete routes name the block `{block}`, and the operations take `$id`. A route cannot yet map a path variable onto an operation parameter of another name, so those two routes are not swapped. The edit route's `_entity_access` check would also need the route to load the block itself. The class and key names are the proof of concept's; core's are open.
 
 ## What it gets
 
