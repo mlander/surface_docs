@@ -1,5 +1,6 @@
 ---
 topic: structure
+human_reviewed: 2026-11-30
 ---
 
 # Structures
