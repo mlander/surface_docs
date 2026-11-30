@@ -8,7 +8,7 @@ A structure describes a thing's data: each key, its type, its allowed values and
 
 ## How a structure is made
 
-A module declares in Portable Schema the keys it owns. Until it does, a structure is read from the definitions core already builds: config schema, and field definitions for fields. Reading needs no new system, and the [groundwork](../path/groundwork.md) would let it read more.
+A module declares in Portable Schema the keys it owns. Until it does, a structure is read from what already describes the data: config schema, field definitions, or a JSON Schema document such as a component's props. A module changes nothing to be read. But a structure read this way can only say what its source can say, and the [groundwork](../path/groundwork.md) adds to what core's definitions can: defaults, labels for choices, and rules that depend on another key.
 
 ### Declared in Portable Schema {#declared-in-code}
 
@@ -29,6 +29,17 @@ This is the bridge for config another module owns and has not converted, and for
 ### Read from field definitions
 
 An entity type already has identity, storage, operations and access, so each bundle's resource is derived from its field definitions, one structure per field. A field's structure is always read, because fields are set up on each site.
+
+### Read from JSON Schema {#read-from-json-schema}
+
+Some data already has a JSON Schema: a single-directory component's props, a Tool API tool's input, an OpenAPI component. The proof of concept reads such a document into a structure, so it is drawn, validated and served like any other. `enum` becomes choices, labeled from the component's `meta:enum` where it has one, and `default`, `minLength` or `pattern` become the key's own.
+
+A component's props are the main case. Each component on a site declares its own, in its `*.component.yml` file. A block that lets a site builder choose a component reads the props of whichever is chosen, and the component's author writes nothing more ([Example 2](../adopting/place-block.md#component-block)).
+
+A rule a key cannot hold is kept and checked on the server, and a part that cannot be read at all is refused by name. Annotations that check nothing, such as `deprecated`, are left out, and so is a prop typed as a PHP class.
+
+!!! question "TBD"
+    Reading a JSON Schema document is one of the proof of concept's experimental parts. How far core would take it is open ([Questions for another day](../open/later.md)).
 
 ## What a structure can say
 
