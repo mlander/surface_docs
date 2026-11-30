@@ -4,7 +4,7 @@ human_reviewed: 2026-11-30
 
 # Example 3: Fields and Tool API tools
 
-A field on a bundle becomes one resource, `field.instance`, with three operations: `create` makes a new field, its storage included; `add` puts an existing field on another bundle; and `update` changes a field on its bundle. Each operation becomes a Tool API tool. The three read one structure, so their inputs agree.
+A field on a bundle becomes one resource, `field.instance`, with three operations: `create` adds an existing field to another bundle; `create_with_storage` makes a new field, its storage included; and `update` changes a field on its bundle. Each operation becomes a Tool API tool. The three read one structure, so their inputs agree.
 
 ## Today
 
@@ -20,29 +20,32 @@ The field resource is declared once, for every field type; in core it would sit 
 --8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:53:58"
 ```
 
-The three operations are methods on the class. A method's parameters are what the caller names up front: the entity type and the bundle, and for `add` and `update` the field too:
+The three operations are methods on the class. A method's parameters are what the caller names up front: the entity type and the bundle, and for `create` and `update` the field too:
 
 ```php
---8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:67:67"
-    label: new TranslatableMarkup('Create a new field'),
-    description: new TranslatableMarkup('Creates a field and its storage, and adds it to a bundle of an entity type, under a machine name the caller chooses.'),
---8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:70:74"
+  #[Operation('create',
+--8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:92:96"
+    omits: ['storage'],
+--8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:97:97"
+  public static function create(string $entity_type, string $bundle, string $field_name): OperationContext {
     return new OperationContext('create', creates: TRUE, known: [
       'entity_type' => $entity_type,
       'bundle' => $bundle,
+      'field_name' => $field_name,
     ]);
   }
 ```
 
 ```php
-  #[Operation('add',
---8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:92:96"
-    omits: ['storage'],
---8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:97:97"
-  public static function add(string $entity_type, string $bundle, string $field_name): OperationContext {
-    return self::create($entity_type, $bundle)
-      ->withId('add')
-      ->withKnown(['field_name' => $field_name]);
+  #[Operation('create_with_storage',
+    label: new TranslatableMarkup('Create a new field'),
+    description: new TranslatableMarkup('Creates a field and its storage, and adds it to a bundle of an entity type, under a machine name the caller chooses.'),
+--8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:70:73"
+  public static function createWithStorage(string $entity_type, string $bundle): OperationContext {
+    return new OperationContext('create_with_storage', creates: TRUE, known: [
+      'entity_type' => $entity_type,
+      'bundle' => $bundle,
+    ]);
   }
 ```
 
@@ -52,12 +55,12 @@ The three operations are methods on the class. A method's parameters are what th
 --8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:114:114"
     omits: ['storage'],
 --8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:115:116"
-    return self::add($entity_type, $bundle, $field_name)
+    return self::create($entity_type, $bundle, $field_name)
       ->withId('update', creates: FALSE);
   }
 ```
 
-Each asks `administer %entity_type fields`, the permission Field UI already defines for each entity type. `%entity_type` is filled from the operation's `$entity_type` parameter, which `create()` hands on as a known value: adding a field to a content type asks `administer node fields`. Each Tool API tool takes `entity_type` as an input of its own, beside the field's values.
+Each asks `administer %entity_type fields`, the permission Field UI already defines for each entity type. `%entity_type` is filled from the operation's `$entity_type` parameter, which each method hands on as a known value: adding a field to a content type asks `administer node fields`. Each Tool API tool takes `entity_type` as an input of its own, beside the field's values.
 
 The keys are declared once, in `defineInputs()`, and every operation reads them. The first four say which field it is, and those the operation already knows are fixed:
 
@@ -71,9 +74,9 @@ The keys are declared once, in `defineInputs()`, and every operation reads them.
 
 A field's storage is shared by every bundle that uses the field: how many values it holds, whether it is translatable, and its settings. It is a second resource, `field.storage`, whose update and read name it by entity type and field name. A change made there says that it reaches every bundle.
 
-`create` takes a `storage` as well, because a field cannot exist without one. One call writes both, the storage first. `Schema::of('field.storage')` points at the storage resource, so its keys and checks are declared once.
+`create_with_storage` takes a `storage` as well, because a new field cannot exist without one. One call writes both, the storage first. `Schema::of('field.storage')` points at the storage resource, so its keys and checks are declared once.
 
-`add` and `update` leave it out with `omits: ['storage']`, so a call that names one bundle's field cannot change the storage other bundles share. The field's read leaves it out too and keeps the keys that name it, so what a read returns can be sent back to `update`.
+`create` and `update` leave it out with `omits: ['storage']`, so a call that names one bundle's field cannot change the storage other bundles share. The field's read leaves it out too and keeps the keys that name it, so what a read returns can be sent back to `update`.
 
 Field UI's edit form changes a field and its storage on one page, and that page stays Field UI's. Through the operations, a storage is changed by `field.storage:update`, in a call and a Tool API tool of its own.
 
@@ -118,7 +121,7 @@ The proof of concept cannot change the address module, so a subclass of `Address
 
 ## The result: three Tool API tools whose inputs agree
 
-The operations become `surface:field.instance:create`, `surface:field.instance:add` and `surface:field.instance:update`, with no tool class written. The label's description is the same in all three, from one line of `defineInputs()`. A change to the structure, such as a reworded description or another field type's settings, reaches all three at once, because none holds a copy.
+The operations become `surface:field.instance:create`, `surface:field.instance:create_with_storage` and `surface:field.instance:update`, with no tool class written. The label's description is the same in all three, from one line of `defineInputs()`. A change to the structure, such as a reworded description or another field type's settings, reaches all three at once, because none holds a copy.
 
 ## Before and after: what a tool can read {#compared}
 
@@ -147,7 +150,7 @@ Nothing in it says that the organization is required and the last name hidden. R
 
 ### After: the declared structure
 
-The address field type declares its settings as a structure, and any tool can read it, a hand-written one too. `surface:field.instance:add` does, so for the overrides it tells the caller this (the first two of twelve properties):
+The address field type declares its settings as a structure, and any tool can read it, a hand-written one too. `surface:field.instance:create` does, so for the overrides it tells the caller this (the first two of twelve properties):
 
 ```json
 --8<-- "modules/surface_examples_field/COMPARISON.md:350:389"
