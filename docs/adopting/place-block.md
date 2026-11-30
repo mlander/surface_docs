@@ -1,3 +1,7 @@
+---
+human_reviewed: 2026-11-30
+---
+
 # Example 2: Placing a block
 
 A placed block becomes one resource, `block.placement`, with create, update and delete operations. Its `settings` key holds whatever the chosen block plugin takes. A plugin that declares its structure is placed through that structure (rung 2). A plugin with only config schema has its structure read from that schema and is placed the same way, with no change to the plugin (rung 0).
@@ -80,16 +84,14 @@ The placement resource places it with no code added for it.
 
 ## Swapping in the generated form {#generated-form}
 
-Core's add-block route can point at the create operation's form. The plugin and theme in its path fix those keys, and the region and weight in its query start them, as core's form does today:
+Core's add-block route can point at the create operation's form. The plugin and theme in its path fix those keys, and the region and weight in its query start them, as core's form does today. `_surface_form` names the resource and the operation, the way `_entity_form` names an entity type and a form:
 
 ```diff
  block.admin_add:
    path: '/admin/structure/block/add/{plugin_id}/{theme}'
    defaults:
 -    _controller: '\Drupal\block\Controller\BlockAddController::blockAddConfigureForm'
-+    _form: 'Drupal\surface\Form\SurfaceOperationForm'
-+    _surface_resource: 'Drupal\surface_examples_block\Resource\BlockPlacementResource'
-+    _surface_operation: 'create'
++    _surface_form: 'block.placement:create'
 +    _surface_fixed: { plugin: '{plugin_id}', theme: '{theme}' }
 +    _surface_query: { region: region, weight: weight }
      theme: null
@@ -103,7 +105,7 @@ Core's add-block route can point at the create operation's form. The plugin and 
 The two requirements bound the path values a route may put into the form. The proof of concept tests this swap on core's own route.
 
 !!! question "TBD"
-    Core's edit and delete routes name the block `{block}`, and the operations take `$id`. A route cannot yet map a path variable onto an operation parameter of another name, so those two routes are not swapped. The edit route's `_entity_access` check would also need the route to load the block itself. The class and key names are the proof of concept's; core's are open.
+    Core's edit and delete routes name the block `{block}`, and the operations take `$id`. A route cannot yet map a path variable onto an operation parameter of another name, so those two routes are not swapped. The edit route's `_entity_access` check would also need the route to load the block itself. The key names are the proof of concept's; core's are open.
 
 ## What it gets
 
