@@ -12,6 +12,13 @@ A generated form changes a form's element tree. Policy allows that in a minor re
 
 Nothing on the path asks for a deprecation. If core later deprecates an older API, it does so in a minor release and removes the API in the next major release ([How to deprecate](https://www.drupal.org/about/core/policies/core-change-policies/how-to-deprecate)).
 
+## On older core versions {#older-core}
+
+A contributed module usually supports several core versions at once, so it can adopt a new API only once the oldest of them has it. The pieces are additive, so a contributed project could carry them for sites on a core version that lacks them, and step aside where core has its own. A module could then adopt before every version it supports has the new code.
+
+!!! question "TBD"
+    Whether the [Surface API project](https://www.drupal.org/project/surface) takes that role. It would need core's names and a release, and it has neither now. It needs Drupal 11.3 or later today.
+
 ## If the new parts start as an experimental module
 
 Experimental modules are added only in minor releases. Before one is added, the [experimental policy](https://www.drupal.org/about/core/policies/core-change-policies/experimental/policy-and-list) asks for no known security or data integrity issues, functional tests of the main use case, documentation with a draft change record, and a roadmap issue for the remaining work. An alpha module may still break its own API; it then moves to beta and stable across minor releases.
