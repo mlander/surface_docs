@@ -83,6 +83,18 @@ An operation names a permission that already exists, usually the one the form's 
 
 A write through an operation validates the whole config object, the new values over the stored ones, against its config schema before anything is saved. Only the new way in is strict: `Config::save()`, a config action and a hand-written form behave as they do today.
 
+## Dry runs {#dry-run}
+
+Any operation that writes can be run without writing. A dry run asks the permission, checks the input, and prepares the write as storage would, with storage's own checks, then stops. It answers whether the call would be accepted, which stored values would change, and what would be refused and why. An agent can check a call before making it, and a person can see what one would do.
+
+| Way in | How |
+|---|---|
+| Tool API tool | `dry_run` as an input |
+| HTTP ([TBD](#http)) | `?dryRun=true` on the same request |
+| Drush | `--dry-run` |
+
+Checking is not previewing. A dry run says what would be stored, not how a page would look, which belongs to what renders it. Keeping several writes together to look at before they are applied is staging, which [stays in the proof of concept](../path/stays-in-poc.md#staging) for now.
+
 ## Storage
 
 Storage stays where it is: a config object, a config entity saved through its own `save()`, a plugin's configuration, a content entity. Adopting needs no update path and leaves a config export as it was.
