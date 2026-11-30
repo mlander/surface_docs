@@ -20,7 +20,11 @@ Only the new way in is strict. `Config::save()`, a config action and a hand-writ
 
 A form alter changes one form. Once the owner has a resource, a Tool API tool, an HTTP call or Drush runs the operation without that form. A setting the form alter adds cannot be sent there and is missing from the contract, and a check it adds does not run. Values already stored are kept.
 
-An alter of the resource adds the same setting to the contract. The proof of concept adds two settings to content types both ways. This is the second one, a list of audience tags. The form alter, which keeps working:
+An alter of the resource adds the same setting to the contract. For example, take a module that adds a list of audience tags to every content type.
+
+### Example, today: altering the content type form
+
+The module alters core's content type form, and that is the only place the setting exists:
 
 ```php
 --8<-- "modules/surface_examples_extras/src/Hook/NodeTypeFormHooks.php:68:69"
@@ -34,9 +38,11 @@ An alter of the resource adds the same setting to the contract. The proof of con
 --8<-- "modules/surface_examples_extras/src/Hook/NodeTypeFormHooks.php:112:122"
 ```
 
-Its element validator splits the text on commas, lower cases each tag and checks it. Only this form runs it.
+Its element validator splits the text on commas, lower cases each tag and checks it. Only this form runs it. None of this has to change at rung 1.
 
-The alter, a class that names the resource it adds to:
+### Example, the ask: adding it to the contract
+
+The module is asked to add one class. `#[Alters]` names the content type resource, and `alterInputs()` declares the setting: its type, its label and the check each tag has to pass:
 
 ```php
 --8<-- "modules/surface_examples_extras/src/Alter/NodeTypeAlter.php:61:62"
@@ -51,9 +57,9 @@ The alter, a class that names the resource it adds to:
   }
 ```
 
-The setting is now part of the operation wherever it runs: the Tool API tool, the HTTP endpoint and its OpenAPI description, and Drush. It is stored where the form alter already stores it, under `third_party_settings.<module>`. Config entities have that place today, and simple config would get it ([Structures](../path/structures.md)). An alter can add keys and narrow the owner's rules, and cannot loosen them.
+With that class, the setting is part of the content type operations wherever they run: the Tool API tool, the HTTP endpoint and its OpenAPI description, and Drush. A caller sends a list of tags, and a tag that fails the check is refused. It is stored where the form alter already stores it, under `third_party_settings.<module>`. Config entities have that place today, and simple config would get it ([Structures](../path/structures.md)). An alter can add keys and narrow the owner's rules, and cannot loosen them.
 
-Until the owner reaches rung 3 the module has both, and the setting is described twice. A module whose form alter is only cosmetic needs no alter.
+Until the owner reaches rung 3 the module keeps both, the form alter and the class, and the setting is described twice. A module whose form alter is only cosmetic needs no alter.
 
 ## When a form alter has to move
 
