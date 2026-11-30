@@ -11,9 +11,9 @@ The proof of concept works from end to end, but core does not take it as one pie
 
 Nothing asks Form API to change before step 4.
 
-## Beside the steps
+## At the same time
 
-**Groundwork in core** ([Groundwork](groundwork.md)). Core's data definitions learn to state a default, examples, labels for choices, and rules that depend on another key, such as a price that is required only when pricing is "paid". A declared key states all of these already. The groundwork improves the keys that are read from core's definitions, and no step waits for it.
+**Groundwork in core** ([Groundwork](groundwork.md)). Core's data definitions learn to state a default, examples, labels for choices, and rules that depend on another key, such as a price that is required only when pricing is "paid". These changes can land now, alongside the steps. A module that changes nothing is still read from its config schema and field definitions, so the more those can state, the more it offers without any work of its own. A declared key states all of these already, so the two do not wait for each other.
 
 ## How a step moves
 
