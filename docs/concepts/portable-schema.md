@@ -1,5 +1,6 @@
 ---
 topic: served-contract
+human_reviewed: 2026-11-30
 ---
 
 # Portable Schema
