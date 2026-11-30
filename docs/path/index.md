@@ -4,7 +4,7 @@ The proof of concept works from end to end, but core does not take it as one pie
 
 | Piece | What it needs first | In the proof of concept |
 |---|---|---|
-| [The foundation](#foundation): Portable Schema and operations | Nothing | Built |
+| [The foundation](#foundation): Portable Schema, structures, resources and operations | Nothing | Built |
 | [Simple config](#simple-config) | The foundation | Built |
 | [Config entities](#config-entities) | The foundation | Built for content types |
 | [Plugin settings](#plugin-settings) | Portable Schema | Built for five kinds of plugin |
@@ -18,7 +18,7 @@ Simple config comes first because it is the simplest, and config entities before
 
 **[Portable Schema](../concepts/portable-schema.md).** The builder a module declares its keys with, and the validators that check values against them. Where a module has no Portable Schema definitions of its own, they are filled in by reading what it has: config schema, field definitions or a JSON Schema document. A module describes the data it owns once, and PHP and JavaScript check it by the same rules.
 
-**[Operations](../concepts/resources-operations.md).** A named action with a permission, one check of its input, and a dry run. Each serves one document of what it accepts, never stricter than the validation that judges the write. From it come a Tool API tool, an HTTP endpoint with its OpenAPI description, and a Drush command. None of this is about one kind of data: what differs below is where a thing is stored and what core already knows about it.
+**[Structures](../concepts/structures.md), [resources and operations](../concepts/resources-operations.md).** A structure describes a thing's data. A resource is a structure with a place to store it, and its operations are the actions on it, each with a permission and an input that is checked the same way wherever it comes from. From each operation come a Tool API tool, an HTTP endpoint with its OpenAPI description, and a Drush command.
 
 ## One kind of data at a time
 
