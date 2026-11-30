@@ -1,16 +1,16 @@
 # The path into core
 
-The proof of concept works from end to end, but core does not take it as one piece. It moves as a small foundation, and then one kind of data at a time. Each piece is reviewed by the maintainers of the subsystem it touches and pays off on its own.
+The proof of concept has an example of each kind of data below. They show that the approach works; they are not the code core would take, and core does not take everything as one piece. It moves as a small foundation, and then one kind of data at a time. Each piece is reviewed by the maintainers of the subsystem it touches and pays off on its own.
 
-| Piece | What it needs first | In the proof of concept |
-|---|---|---|
-| [The foundation](#foundation): Portable Schema, structures, resources and operations | Nothing | Built |
-| [Simple config](#simple-config) | The foundation | Built |
-| [Config entities](#config-entities) | The foundation | Built for content types |
-| [Plugin settings](#plugin-settings) | Portable Schema | Built for five kinds of plugin |
-| [Config that holds plugins](#config-with-plugins) | Config entities and plugin settings | Built for placed blocks and fields |
-| [Content entities](#content-entities) | The foundation | Built for fields with a single value |
-| [Generated forms](#generated-forms) | The kind of data the form edits | Built for each kind above |
+| Piece | What it needs first |
+|---|---|
+| [The foundation](#foundation): Portable Schema, structures, resources and operations | Nothing |
+| [Simple config](#simple-config) | The foundation |
+| [Config entities](#config-entities) | The foundation |
+| [Plugin settings](#plugin-settings) | Portable Schema |
+| [Config that holds plugins](#config-with-plugins) | Config entities and plugin settings |
+| [Content entities](#content-entities) | The foundation |
+| [Generated forms](#generated-forms) | The kind of data the form edits |
 
 Simple config comes first because it is the simplest, and config entities before plugin settings because most settings people edit are config entities. Content entities go beside all of these, because what they still need is different.
 
@@ -30,8 +30,9 @@ A settings object such as site information.
 |---|---|
 | **Core has** | Config schema, and a form whose route asks a permission. `Config::save()` casts values to the schema and checks no constraint |
 | **Core gains** | Operations on a config object beside its form(s), each with a permission. A write through one checks the whole object against its schema before anything is saved |
-| **Built** | [Site information](../adopting/site-information.md), declared as core would convert it, and the performance settings, read from their config schema |
 | **Not solved** | Another module's keys have [no place to be stored](#at-the-same-time). A form that already maps its elements to config with `#config_target`, and the resource beside it, do not yet describe the same thing |
+
+**Examples:** [Site information](../adopting/site-information.md), with its keys declared as core would declare them, and [the performance settings](https://git.drupalcode.org/project/surface/-/tree/b6564983/modules/surface_examples_performance), with two of their keys read from config schema.
 
 ### Config entities {#config-entities}
 
@@ -41,8 +42,9 @@ A content type or a user role. Most of a site's structure is stored this way.
 |---|---|
 | **Core has** | Storage, an access handler, forms and routes. An entity form sets its values on the entity, and saving casts them to the schema and checks no constraint |
 | **Core gains** | A resource beside the entity type's form and access handlers, with create, update and delete as operations. What would be saved is checked against its config schema first |
-| **Built** | Content types, with the machine name computed from the label |
 | **Not solved** | Config schema does not say which keys a person sets and which code sets, so a resource cannot be derived from it and is [written by hand](../open/index.md#config-entities) |
+
+**Example:** [Content types](https://git.drupalcode.org/project/surface/-/tree/b6564983/modules/surface_examples_node_type), with a form beside core's for adding and editing one.
 
 ### Plugin settings {#plugin-settings}
 
@@ -52,8 +54,9 @@ The settings of a block, a formatter or a condition. They are a structure, with 
 |---|---|
 | **Core has** | Config schema for each plugin, its default settings, and a form with build, validate and submit methods |
 | **Core gains** | A plugin names its structure, on its own class or a separate one. The settings form, its checks and the defaults come from it, and so does what any operation that uses the plugin accepts |
-| **Built** | Blocks, formatters, conditions, actions and a field type's field settings |
 | **Not solved** | A field type's storage settings have no form drawn from a structure yet. Image effects, CKEditor 5 plugins and media sources are not tried |
+
+**Examples:** [A block and a formatter](https://git.drupalcode.org/project/surface/-/tree/b6564983/modules/surface_examples_plugins) whose settings forms come from a structure, and [the address field's settings](../adopting/fields-and-tools.md) from the contributed Address module.
 
 ### Config that holds plugins {#config-with-plugins}
 
@@ -63,8 +66,9 @@ A placed block, a field, an image style or a text format: a config entity whose 
 |---|---|
 | **Core has** | What config entities have, and plugin collections |
 | **Core gains** | A settings key that depends on the plugin chosen. It is read from the structure the plugin declares, or from the plugin's config schema where it declares none |
-| **Built** | [Placed blocks](../adopting/place-block.md), with their list of visibility conditions, and [fields](../adopting/fields-and-tools.md) with their storage |
 | **Not solved** | Image styles and text formats, whose plugins are lists a person orders, are the next ones to try. A block plugin that needs a context is not offered |
+
+**Examples:** [Placed blocks](../adopting/place-block.md), with their list of visibility conditions, and [fields](../adopting/fields-and-tools.md) with their storage.
 
 ### Content entities {#content-entities}
 
@@ -74,8 +78,9 @@ A node, a media item or a user. Core already has most of what an operation needs
 |---|---|
 | **Core has** | Field definitions, storage, access per field, and validation that content forms and JSON:API run. JSON:API already reads and writes them |
 | **Core gains** | Named operations with one description of their input, the same for a form, a Tool API tool, HTTP and Drush |
-| **Built** | Create, read, update and delete for a bundle, for single-value fields of the common field types: text, numbers, dates, lists, links and references |
 | **Not solved** | Fields with more than one value, translations, and what other modules add to the form, such as a path alias, a menu link or the moderation state. Keys another module adds have nowhere to be stored. How this relates to JSON:API is [open](../open/later.md) |
+
+**Example:** [A basic page](https://git.drupalcode.org/project/surface/-/tree/b6564983/modules/surface_examples_entity) created, edited and deleted through operations derived from its single-value fields.
 
 Nothing here waits for the config work, and the config work does not wait for it.
 
