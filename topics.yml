@@ -21,6 +21,8 @@ levels:
     meaning: Not built. A stated question.
 
 destinations:
+  groundwork:
+    label: Core, groundwork
   core-1:
     label: Core, step 1
   core-2:
@@ -29,8 +31,6 @@ destinations:
     label: Core, step 3
   core-4:
     label: Core, step 4
-  core-5:
-    label: Core, step 5
   poc:
     label: Stays in the proof of concept
   later:
@@ -41,10 +41,10 @@ destinations:
 packages:
   groundwork:
     label: Groundwork in core
-    summary: Small additive changes to Typed Data, validation and the Field API that the three concepts read from. Not a concept of its own.
+    summary: Small additive changes to Typed Data, validation and the Field API that improve what is read from core's definitions. Beside the steps, not a concept of its own.
   structures:
     label: Structures
-    summary: The description of a thing's data. Read from config schema and field definitions, or declared in code where those cannot say enough.
+    summary: The description of a thing's data. Declared in Portable Schema by the module that owns the data, or read from config schema and field definitions.
   resources:
     label: Resources and operations
     summary: The thing itself, where it is stored, who may change it, and the named actions on it. A form, a Tool API tool and HTTP are each one way to run an operation.
@@ -63,7 +63,7 @@ topics:
   - slug: facts-on-a-definition
     title: Facts a data definition cannot state today
     package: groundwork
-    destination: core-1
+    destination: groundwork
     page: path/groundwork.md
     maturity: null
     evidence:
@@ -266,7 +266,7 @@ topics:
   - slug: served-contract
     title: The served contract
     package: portable-schema
-    destination: core-4
+    destination: core-2
     page: path/portable-schema.md#served
     maturity: null
     evidence:
@@ -294,7 +294,7 @@ topics:
   - slug: generated-forms
     title: Forms read from the description
     package: resources
-    destination: core-5
+    destination: core-4
     page: path/resources-operations.md#forms
     maturity: null
     evidence:
@@ -307,7 +307,7 @@ topics:
   - slug: widgets
     title: Widgets for generated forms
     package: resources
-    destination: core-5
+    destination: core-4
     page: path/resources-operations.md#widgets
     maturity: null
     evidence:
@@ -322,7 +322,7 @@ topics:
   - slug: tool-api
     title: Operations as Tool API tools
     package: resources
-    destination: core-4
+    destination: core-2
     page: why/not-tool-api.md
     maturity: null
     evidence:

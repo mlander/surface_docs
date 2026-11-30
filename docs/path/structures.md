@@ -8,7 +8,7 @@ A structure describes a thing's data: each key, its type, its allowed values and
 
 ## How a structure is made
 
-A module declares in Portable Schema the keys it owns. Until it does, a structure is read from the definitions core already builds: config schema, and field definitions for fields. Reading needs no new system, only the facts of [step 1](groundwork.md).
+A module declares in Portable Schema the keys it owns. Until it does, a structure is read from the definitions core already builds: config schema, and field definitions for fields. Reading needs no new system, and the [groundwork](groundwork.md) would let it read more.
 
 ### Declared in Portable Schema {#declared-in-code}
 
@@ -54,7 +54,7 @@ The form draws a password field that keeps the stored value when left empty, the
 
 ### Another module
 
-A module adds its own keys to another module's structure in an alter class. It may narrow the owner's rules, never widen them. Its keys are stored under `third_party_settings.<module>`, so the owner's storage and schema never need to know them. Config entities already have this place; [step 3](https://git.drupalcode.org/project/surface/-/blob/b6564983/docs/core-gaps.md#step-3-third-party-settings-for-simple-config) gives it to simple config.
+A module adds its own keys to another module's structure in an alter class. It may narrow the owner's rules, never widen them. Its keys are stored under `third_party_settings.<module>`, so the owner's storage and schema never need to know them. Config entities already have this place; [step 3](index.md) gives it to simple config.
 
 As an example, `surface_examples` has settings for an event registration, with a title and a capacity. A second module, [`surface_examples_compliance`](https://git.drupalcode.org/project/surface/-/tree/b6564983/modules/surface_examples_compliance), stands in for a contributed one that extends it: it adds an event license, limits the capacity to 100 without one, and rewords the title's label. Its alter names the registration's class, `RegistrationStep3Resource`:
 

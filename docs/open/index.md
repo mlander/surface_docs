@@ -12,7 +12,7 @@ Which parts go into an existing core subsystem directly, which start as an [expe
 
 ## Resources for config entity types {#config-entities}
 
-A content entity type's resource can be derived from its field definitions, because a field definition says which values are computed or read only. Config schema has no such marker, so it cannot tell a key code sets from a key a caller sets. Open: whether core attaches a resource class to a config entity type as a handler beside its form and access handlers, and whether [step 1](../path/groundwork.md) adds that marker so the resource can be derived.
+A content entity type's resource can be derived from its field definitions, because a field definition says which values are computed or read only. Config schema has no such marker, so it cannot tell a key code sets from a key a caller sets. Open: whether core attaches a resource class to a config entity type as a handler beside its form and access handlers, and whether the [groundwork](../path/groundwork.md) adds that marker so the resource can be derived.
 
 ## Rules that depend on current values {#current-values}
 

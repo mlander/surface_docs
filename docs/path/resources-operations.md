@@ -74,7 +74,7 @@ Storage stays where it is: a config object, a config entity saved through its ow
 
 ## Forms
 
-Generated forms are step 5 and optional. A hand-written form can keep running the operation, and a module replaces it with a generated one at its own pace, or never. Automatic form generation will scale from small simple forms to complex, dynamic use cases, and form alters stay available for cosmetic changes. Because a form is drawn from the [Portable Schema](portable-schema.md) document, a headless client or a React app can draw the same form.
+Generated forms are step 4 and optional. A hand-written form can keep running the operation, and a module replaces it with a generated one at its own pace, or never. Automatic form generation will scale from small simple forms to complex, dynamic use cases, and form alters stay available for cosmetic changes. Because a form is drawn from the [Portable Schema](portable-schema.md) document, a headless client or a React app can draw the same form.
 
 ## Widgets
 
