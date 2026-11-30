@@ -28,6 +28,21 @@ A resource sits beside the forms a module already has. Each form is one operatio
 | `/admin/config/system/site-information` | configure | `surface:system.site:configure` | `PATCH /surface-api/system.site` |
 | | read | `surface:system.site:read` | `GET /surface-api/system.site` |
 
+### The schema of an operation {#schema}
+
+Every operation says what it accepts before it is called, as a [Portable Schema](portable-schema.md) document. For a placed block:
+
+| To find out | Tool API | HTTP ([TBD](#http)) |
+|---|---|---|
+| What create accepts | The input schema of `surface:block.placement:create` | `GET /surface-api/block.placement/schema` |
+| What update accepts for one block | The input schema of `surface:block.placement:update` | `GET /surface-api/block.placement/{id}/schema` |
+| What create accepts given some answers, such as the settings once a plugin is chosen | `surface:block.placement:create:schema` | `POST /surface-api/block.placement/schema`, with the answers so far |
+| What is stored now | `surface:block.placement:read` | `GET /surface-api/block.placement/{id}`, with the schema beside the values |
+
+Asking with answers writes nothing. The OpenAPI document holds the schema of every operation at once. A form and the Drush command read the same structure, so what they ask and accept does not differ.
+
+### From the command line
+
 Any operation also runs from the command line. The proof of concept adds one Drush command that runs an operation as an account, through the same checks. Without `--values` it only says whether the account may run the operation and which keys it takes:
 
 ```bash
