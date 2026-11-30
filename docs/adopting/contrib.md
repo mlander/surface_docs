@@ -12,7 +12,7 @@ Only the new way in is strict. `Config::save()`, a config action and a hand-writ
 |---|---|---|
 | 0. Nothing | No change. | No change. |
 | 1. A resource beside the form(s) | Adds a resource class. Its forms, routes and config schema stay. | Nothing has to change. Its `hook_form_alter()` still runs. If it adds settings or checks, it should add an alter of the resource as well, so they reach every other way in ([below](#alter)). It may also call the operation. |
-| 2. An explicit structure | Declares a plugin's settings in Portable Schema. | No change. |
+| 2. An explicit structure | Declares a plugin's settings in Portable Schema. | Nothing has to change. If it has plugins of its own, it is encouraged to declare their settings in Portable Schema too, or to fill in their config schema: labels and constraints there are read until it does. |
 | 3. The generated form(s) | Points each form's route at the operation's form. | The form has a new form id and element tree, so a `hook_form_alter()` on it has to move. A module that added its alter at rung 1 deletes its form alter instead, or keeps only what is cosmetic. |
 | 4. Old code removed | Deletes the hand-written form classes, often whole. | Nothing beyond rung 3. |
 
