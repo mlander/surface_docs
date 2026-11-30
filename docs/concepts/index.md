@@ -1,3 +1,7 @@
+---
+human_reviewed: 2026-11-30
+---
+
 # Concepts
 
 Three ideas carry the rest of this site: a structure, a resource with its operations, and Portable Schema. This page walks one example through all three. The example is core's own site information settings: the site name, slogan, email address, front page and error pages, edited at `/admin/config/system/site-information`. The proof of concept converts those settings in an example module, and the code here is from it.
