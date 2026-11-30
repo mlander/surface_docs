@@ -6,6 +6,8 @@ Only the new way in is strict. `Config::save()`, a config action and a hand-writ
 
 ## At each rung
 
+The rungs are the steps of the [adoption ladder](index.md). A module climbs them at its own pace, and each works without the next.
+
 "Owner" is the module whose data it is. "Another module" reads, writes or extends it.
 
 | Owner's rung | The owner | Another module |
@@ -20,11 +22,13 @@ Only the new way in is strict. `Config::save()`, a config action and a hand-writ
 
 A form alter changes one form. Once the owner has a resource, a Tool API tool, an HTTP call or Drush runs the operation without that form. A setting the form alter adds cannot be sent there and is missing from the contract, and a check it adds does not run. Values already stored are kept.
 
-An alter of the resource adds the same setting to the contract. For example, take a module that adds a list of audience tags to every content type.
+An alter of the resource adds the same setting to the contract.
+
+The two examples below come from [`surface_examples_extras`](https://git.drupalcode.org/project/surface/-/tree/b6564983/modules/surface_examples_extras), an example module in the proof of concept. It stands in for a contributed module that adds settings to core's content types: here, a list of audience tags, which says who content of that type is written for. It adds them both ways, so the two can be compared.
 
 ### Example, today: altering the content type form
 
-The module alters core's content type form, and that form is the only place that offers the setting and checks it:
+This is what a contributed module does now. It alters core's content type form, `node_type_form`, and that form is the only place that offers the setting and checks it:
 
 ```php
 --8<-- "modules/surface_examples_extras/src/Hook/NodeTypeFormHooks.php:68:69"
@@ -42,7 +46,9 @@ Its element validator splits the text on commas, lower cases each tag and checks
 
 ### Example, the ask: adding it to the contract
 
-The module is asked to add one class. `#[Alters]` names the content type resource, and `alterInputs()` declares the setting: its type, its label and the check each tag has to pass:
+This is what it would add once content types have a resource. Core has none today, so the proof of concept supplies one, `NodeTypeResource`, in a second example module, [`surface_examples_node_type`](https://git.drupalcode.org/project/surface/-/tree/b6564983/modules/surface_examples_node_type). In core, that resource would be the node module's.
+
+The ask is one class. `#[Alters]` names the resource it adds to, and `alterInputs()` declares the setting: its type, its label and the check each tag has to pass. `NodeTypeReviewSettings` is the example module's own class of setting names:
 
 ```php
 --8<-- "modules/surface_examples_extras/src/Alter/NodeTypeAlter.php:61:62"
@@ -57,7 +63,7 @@ The module is asked to add one class. `#[Alters]` names the content type resourc
   }
 ```
 
-With that class, the setting is part of the content type operations wherever they run: the Tool API tool, the HTTP endpoint and its OpenAPI description, and Drush. A caller sends a list of tags, and a tag that fails the check is refused. The setting is stored where the form alter already stores it, under `third_party_settings.<module>`. Config entities have that place today, and simple config would get it ([Structures](../path/structures.md)). An alter can add keys and narrow the owner's rules, and cannot loosen them.
+With that class, the setting is part of the content type operations wherever they run: the Tool API tool, the HTTP endpoint and its OpenAPI description, and Drush. A caller sends a list of tags, and a tag that fails the check is refused. The setting is stored where the form alter already stores it, under `third_party_settings.<module>`. Config entities such as content types have that place today, and simple config would get it ([Structures](../path/structures.md)). An alter can add keys and narrow the owner's rules, and cannot loosen them.
 
 Until the owner reaches rung 3 the module keeps both, the form alter and the class, and the setting is described twice. A module whose form alter is only cosmetic needs no alter.
 
@@ -65,7 +71,7 @@ Until the owner reaches rung 3 the module keeps both, the form alter and the cla
 
 Rung 3 is optional, and its cost arrives one owner at a time. Core's policy allows form arrays to change in a minor release ([frontend backward compatibility](https://www.drupal.org/about/core/policies/core-change-policies/frontend-bc-policy#render-arrays)), and core would move its own forms one at a time.
 
-Settings and checks move to an alter of the resource, as above. The generated form draws them with the owner's keys, so the form alter for them can go. What is cosmetic stays a form alter, on the generated form's id, which comes from its route name:
+Settings and checks move to an alter of the resource, as above. The generated form draws them with the owner's keys, so the form alter for them can go. What is cosmetic stays a form alter, on the generated form's id, which comes from its route name. This is the method that builds it, on the proof of concept's generated form class:
 
 ```php
 --8<-- "src/Form/SurfaceOperationForm.php:374:379"
@@ -73,4 +79,4 @@ Settings and checks move to an alter of the resource, as above. The generated fo
 
 ## A module that copies another module's definitions
 
-A module that writes its own copy of another module's data definitions, for Tool API tools or ECA, can read the operation's contract instead and delete the copy ([Fields and Tool API tools](fields-and-tools.md)). Nothing makes it do so.
+A module that writes its own copy of another module's data definitions, for Tool API tools or ECA, can read the operation's contract instead and delete the copy. [Example 3](fields-and-tools.md) shows this for fields: Tool Belt, a contributed module of Tool API tools, reads a field's settings from config schema, and a declared structure gives it more to read. Nothing makes it do so.
