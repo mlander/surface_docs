@@ -6,7 +6,7 @@ topic: resource
 
 A resource is a thing with identity and storage: a config object, a placed block, a content type, a node. An operation is a named action on it, with its input, a permission and its checks. A form, a Tool API tool, an HTTP call and Drush are each one way to run an operation, and all of them run the same checks.
 
-Entity types already have most of this: operations, access per field, validation on write. A simple config object has none of it. Its form class holds the checks and its route holds the permission, so a Drush command, a config action or an agent that writes the same settings asks no permission and runs no validation unless its author wrote them. Step 2 gives a config object named operations, each with a permission, and validates a write through one against its config schema before it saves.
+Entity types already have most of this: storage, access per field and, for content entities, validation that JSON:API and REST run on a write. A simple config object has none of it. Its form class holds the checks and its route holds the permission, so a Drush command, a config action or an agent that writes the same settings asks no permission and runs no validation unless its author wrote them. Step 2 gives a config object named operations, each with a permission, and validates a write through one against its config schema before it saves.
 
 ## Operations
 
@@ -34,13 +34,13 @@ Any operation also runs from the command line. The proof of concept adds one Dru
 drush surface:run system.site configure --uid=1 --values='{"slogan":"Built with Drupal"}' --dry-run
 ```
 
-Operations are declared on the resource's class with attributes, as plugins and hooks are. The placed block's resource and its create operation:
+Operations are declared on the resource's class with attributes, as plugins and hooks are. As an example, this is the start of the proof of concept's resource for placed blocks, which core does not have: the resource and its create operation ([Example 2](../adopting/place-block.md) shows the rest):
 
 ```php
 --8<-- "modules/surface_examples_block/src/Resource/BlockPlacementResource.php:35:48"
 ```
 
-A singleton's, the newsletter settings of the first example:
+And a singleton's, from [`surface_examples_first`](https://git.drupalcode.org/project/surface/-/tree/b6564983/modules/surface_examples_first), an example module with one settings page, for a newsletter ([its keys](structures.md#declared-in-code)):
 
 ```php
 --8<-- "modules/surface_examples_first/src/Resource/NewsletterResource.php:18:27"

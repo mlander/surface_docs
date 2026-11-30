@@ -4,7 +4,7 @@ topic: structure
 
 # Structures
 
-A structure describes a thing's data: each key, its type, its allowed values and its rules, with what a caller needs to send a valid value. A form, validation and a Tool API tool all read the same structure, so they accept and refuse the same values.
+A structure describes a thing's data: each key, its type, its allowed values and its rules, with what a caller needs to send a valid value. A form, a Tool API tool, an HTTP endpoint and Drush all read the same structure, and so does validation, so they accept and refuse the same values.
 
 ## How a structure is made
 
@@ -12,7 +12,9 @@ A module declares in Portable Schema the keys it owns. Until it does, a structur
 
 ### Declared in Portable Schema {#declared-in-code}
 
-This is how a module converts its own settings, and how core's common settings forms would be converted ahead of time. Each key carries its title, description, default and checks, written with a builder that produces JSON Schema. The newsletter settings of the first example:
+This is how a module converts its own settings, and how core's common settings forms would be converted ahead of time. Each key carries its title, description, default and checks, written with a builder that produces JSON Schema.
+
+As an example, take a settings page for a newsletter: a sender name, a sender email, how often it goes out and how many recipients one send reaches. [`surface_examples_first`](https://git.drupalcode.org/project/surface/-/tree/b6564983/modules/surface_examples_first), an example module in the proof of concept, declares it this way:
 
 ```php
 --8<-- "modules/surface_examples_first/src/Resource/NewsletterResource.php:37:63"
@@ -40,7 +42,7 @@ A list of allowed values carries its labels, so the list that validates is the l
 
 ### Secrets
 
-A key whose stored value is never read back, such as an API key, is marked with JSON Schema's `writeOnly`:
+A key whose stored value is never read back, such as an API key, is marked with JSON Schema's `writeOnly`. This key is from the settings of an example webhook, in [`surface_examples`](https://git.drupalcode.org/project/surface/-/tree/b6564983/modules/surface_examples):
 
 ```php
 --8<-- "modules/surface_examples/src/Resource/WebhookResource.php:39:42"
@@ -54,7 +56,7 @@ The form draws a password field that keeps the stored value when left empty, the
 
 A module adds its own keys to another module's structure in an alter class. It may narrow the owner's rules, never widen them. Its keys are stored under `third_party_settings.<module>`, so the owner's storage and schema never need to know them. Config entities already have this place; [step 3](https://git.drupalcode.org/project/surface/-/blob/b6564983/docs/core-gaps.md#step-3-third-party-settings-for-simple-config) gives it to simple config.
 
-A module that adds a license to an event registration, limits capacity to 100 without one, and rewords one label:
+As an example, `surface_examples` has settings for an event registration, with a title and a capacity. A second module, [`surface_examples_compliance`](https://git.drupalcode.org/project/surface/-/tree/b6564983/modules/surface_examples_compliance), stands in for a contributed one that extends it: it adds an event license, limits the capacity to 100 without one, and rewords the title's label. Its alter names the registration's class, `RegistrationStep3Resource`:
 
 ```php
 --8<-- "modules/surface_examples_compliance/src/Alter/RegistrationComplianceAlter.php:34:35"
@@ -65,7 +67,7 @@ A module that adds a license to an event registration, limits capacity to 100 wi
 }
 ```
 
-The owning class is unchanged and does not know the module exists. Today a form alter changes one form and nothing else that takes the same values, and `hook_config_schema_info_alter()` can loosen any module's rule with no record of who did. Here one alter reaches the form and the Tool API tool, and every narrowing is checked.
+The registration's class is unchanged and does not know the second module exists. Today a form alter changes one form and nothing else that takes the same values, and `hook_config_schema_info_alter()` can loosen any module's rule with no record of who did. Here one alter reaches every way in, and every narrowing is checked. [What contrib sees](../adopting/contrib.md#alter) compares the two.
 
 ### Beside
 
