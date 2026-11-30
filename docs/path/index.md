@@ -86,7 +86,6 @@ A [form drawn from the same description](../concepts/resources-operations.md#for
 ## Not on the path yet {#not-yet}
 
 - **Views.** Its plugins define their options in a language of their own. Reading it is worth trying, but it is not a small adapter.
-- **Layout Builder.** A section holds block plugins, which plugin settings cover, but an inline block stores a whole content entity inside config.
 - **Menu links.** Their forms write to the menu tree, which is neither config nor a content entity.
 
 ## At the same time
