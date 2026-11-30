@@ -12,7 +12,9 @@ A structure lists each key with its type, its label, its default and its rules. 
 
 It must be a path, start with a slash and be one the account may visit, and it cannot be left empty. Core keeps the same rules today in the form's PHP, where only that form runs them.
 
-A structure has no actions and is not stored by itself. A block plugin's settings are a structure too: the placed block stores them. [Structures](structures.md) says what else one can state, and how a structure is read from config schema where nobody has declared one.
+A structure has no operations and is not stored by itself. A block's settings are an example. Until something uses the block, there is nothing to create, update or delete: block layout places it, Layout Builder adds it to a layout, or a block field holds it. Whatever uses the block stores its settings and has the operations.
+
+[Structures](structures.md) says what else one can state, and how a structure is read from config schema where nobody has declared one.
 
 ## A resource is a thing, and operations act on it
 
