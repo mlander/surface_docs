@@ -16,24 +16,26 @@ The field resource is declared once, for every field type; in core it would sit 
 --8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:53:58"
 ```
 
-The three operations are methods on the class:
+The three operations are methods on the class. A method's parameters are what the caller names up front: the entity type and the bundle, and for `reuse` and `update` the field too:
 
 ```php
---8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:67:73"
+--8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:67:79"
 ```
 
 ```php
---8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:91:97"
+--8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:91:103"
 ```
 
 ```php
---8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:111:115"
+--8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:111:118"
 ```
 
-Each asks `administer %entity_type fields`, the permission Field UI already defines. The keys are declared once, in `defineInputs()`, and every operation reads them:
+Each asks `administer %entity_type fields`, the permission Field UI already defines for each entity type. `%entity_type` is filled from the operation's `$entity_type` parameter, which `create()` hands on as a known value: adding a field to a content type asks `administer node fields`. Each Tool API tool takes `entity_type` as an input of its own, beside the field's values.
+
+The keys are declared once, in `defineInputs()`, and every operation reads them. The first four say which field it is, and those the operation already knows are fixed:
 
 ```php
---8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:178:200"
+--8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:144:201"
 ```
 
 `settings` depends on `field_type`. A field type whose module declares a settings class uses it. Every other field type has its settings read from its config schema, `field.field_settings.<field type>`, so the Tool API tools can add any field Field UI can.
