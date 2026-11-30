@@ -112,7 +112,7 @@ The proof of concept cannot change the address module, so a subclass of `Address
 !!! question "TBD"
     A field type also has storage settings. `#[UsesStructure]` names its field settings; how a field type declares the other set is open.
 
-## Three Tool API tools whose inputs agree
+## The result: three Tool API tools whose inputs agree
 
 The operations become `surface:field.instance:create`, `surface:field.instance:add` and `surface:field.instance:update`, with no tool class written. The label's description is the same in all three, from one line of `defineInputs()`. A change to the structure, such as a reworded description or another field type's settings, reaches all three at once, because none holds a copy.
 
