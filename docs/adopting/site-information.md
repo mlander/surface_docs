@@ -57,7 +57,7 @@ What is added:
 | The resource | 78 |
 | The storage | 12 |
 | **Total** | **90** |
-| Optional, at rung 3: the route points at the generated form ([below](#generated-form)) | 3 |
+| Optional, at rung 3: the route points at the generated form ([below](#generated-form)) | 1 |
 
 !!! note "Removed: nothing"
     Core's form, its route and its config schema are not touched. Code lines leave out blank lines and comments.
@@ -83,25 +83,23 @@ Until its route is swapped, core's form at `/admin/config/system/site-informatio
 
 ## Swapping in the generated form {#generated-form}
 
-Rung 3 points the form's route at the operation. The form is then built from the resource on each request: the declared titles, descriptions, defaults and groups, saved through the operation's checks. On core's own route, one line changes and two are added:
+Rung 3 points the form's route at the operation. The form is then built from the resource on each request: the declared titles, descriptions, defaults and groups, saved through the operation's checks. On core's own route, one line changes:
 
 ```diff
  system.site_information_settings:
    path: '/admin/config/system/site-information'
    defaults:
 -    _form: '\Drupal\system\Form\SiteInformationForm'
-+    _form: '\Drupal\surface\Form\SurfaceOperationForm'
-+    _surface_resource: 'Drupal\surface_examples_site\Resource\SiteInformationResource'
-+    _surface_operation: 'configure'
++    _surface_form: 'system.site:configure'
      _title: 'Basic site settings'
    requirements:
      _permission: 'administer site configuration'
 ```
 
-The proof of concept puts the same defaults on a second route, `/admin/config/system/surface-site-information`, so core's form stays as it is. With the route swapped, `SiteInformationForm` can be deleted at rung 4.
+The proof of concept puts the same default on a second route, `/admin/config/system/surface-site-information`, so core's form stays as it is. With the route swapped, `SiteInformationForm` can be deleted at rung 4.
 
 !!! question "TBD"
-    The form class and route key names are the proof of concept's; core's are open.
+    The route key's name is the proof of concept's; core's is open.
 
 ## Before the owner converts {#declaring-a-key}
 
