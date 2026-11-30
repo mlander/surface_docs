@@ -24,7 +24,7 @@ An alter of the resource adds the same setting to the contract. For example, tak
 
 ### Example, today: altering the content type form
 
-The module alters core's content type form, and that is the only place the setting exists:
+The module alters core's content type form, and that form is the only place that offers the setting and checks it:
 
 ```php
 --8<-- "modules/surface_examples_extras/src/Hook/NodeTypeFormHooks.php:68:69"
@@ -33,7 +33,7 @@ The module alters core's content type form, and that is the only place the setti
 
 --8<-- "modules/surface_examples_extras/src/Hook/NodeTypeFormHooks.php:82:86"
 
-      // The other setting is left out.
+      // A second setting is left out.
 
 --8<-- "modules/surface_examples_extras/src/Hook/NodeTypeFormHooks.php:112:122"
 ```
@@ -51,13 +51,13 @@ The module is asked to add one class. `#[Alters]` names the content type resourc
 
   public function alterInputs(BlueprintAdditionsInterface $inputs): void {
 
-    // The other setting is left out.
+    // A second setting is left out.
 
 --8<-- "modules/surface_examples_extras/src/Alter/NodeTypeAlter.php:97:107"
   }
 ```
 
-With that class, the setting is part of the content type operations wherever they run: the Tool API tool, the HTTP endpoint and its OpenAPI description, and Drush. A caller sends a list of tags, and a tag that fails the check is refused. It is stored where the form alter already stores it, under `third_party_settings.<module>`. Config entities have that place today, and simple config would get it ([Structures](../path/structures.md)). An alter can add keys and narrow the owner's rules, and cannot loosen them.
+With that class, the setting is part of the content type operations wherever they run: the Tool API tool, the HTTP endpoint and its OpenAPI description, and Drush. A caller sends a list of tags, and a tag that fails the check is refused. The setting is stored where the form alter already stores it, under `third_party_settings.<module>`. Config entities have that place today, and simple config would get it ([Structures](../path/structures.md)). An alter can add keys and narrow the owner's rules, and cannot loosen them.
 
 Until the owner reaches rung 3 the module keeps both, the form alter and the class, and the setting is described twice. A module whose form alter is only cosmetic needs no alter.
 
