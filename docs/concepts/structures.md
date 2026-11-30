@@ -61,9 +61,7 @@ A key whose stored value is never read back, such as an API key, is marked with 
 
 The form draws a password field that keeps the stored value when left empty, the Tool API tool marks the key write only, and no read returns it.
 
-## Other modules
-
-### Another module
+## Alter/Extend structures {#another-module}
 
 A module adds its own keys to another module's structure in an alter class. It may narrow the owner's rules, never widen them. Its keys are stored under `third_party_settings.<module>`, so the owner's storage and schema never need to know them. Config entities already have this place, and simple config would get it ([the path into core](../path/index.md)).
 
