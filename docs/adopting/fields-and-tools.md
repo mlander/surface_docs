@@ -85,9 +85,20 @@ class AddressItem extends FieldItemBase implements AddressInterface, FieldSurfac
   // The columns, the properties and the accessors are left out.
 
 --8<-- "modules/surface_examples_address/src/Resource/AddressFieldSettingsResource.php:50:77"
+
+  /**
+   * {@inheritdoc}
+   */
+  public static function defaultFieldSettings() {
+    return static::surfaceDefaultFieldSettings(static::class) + [
+      'langcode_override' => NULL,
+      // Replaced by field_overrides.
+      'fields' => [],
+    ];
+  }
 ```
 
-The trait draws Field UI's settings form from those keys, in place of `fieldSettingsForm()`. The field resource reads the same structure off the field type: when `field_type` is `address`, its `settings` are this, as [Placing a block](place-block.md) reads a block plugin's. Neither module names a class of the other.
+The trait draws Field UI's settings form from those keys, in place of `fieldSettingsForm()`, and checks it with the declared rules. It also supplies `defaultFieldSettings()` from the declared defaults. Address writes its own because it stores two more keys: the language override, which declares no default, and the deprecated `fields`, which its other code still reads. The field resource reads the same structure off the field type: when `field_type` is `address`, its `settings` are this, as [Placing a block](place-block.md) reads a block plugin's. Neither module names a class of the other.
 
 The address module does not store these settings the way a caller sends them. It stores the list of countries as a map of each code to itself, and wraps each override in an array of its own. `storedAs` names the class that turns one into the other, `toStored()` and `fromStored()`. Whatever holds the structure applies it, so Field UI and the field's operations store the same values.
 
