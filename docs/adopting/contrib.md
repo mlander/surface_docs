@@ -51,7 +51,7 @@ The alter, a class that names the resource it adds to:
   }
 ```
 
-The setting is now part of the operation wherever it runs: the Tool API tool, the HTTP endpoint and its OpenAPI description, and Drush. It is stored where the form alter already stores it, under `third_party_settings.<module>`. An alter can add keys and narrow the owner's rules, and cannot loosen them. Config entities have that place today, and simple config would get it ([Structures](../path/structures.md)).
+The setting is now part of the operation wherever it runs: the Tool API tool, the HTTP endpoint and its OpenAPI description, and Drush. It is stored where the form alter already stores it, under `third_party_settings.<module>`. Config entities have that place today, and simple config would get it ([Structures](../path/structures.md)). An alter can add keys and narrow the owner's rules, and cannot loosen them.
 
 Until the owner reaches rung 3 the module has both, and the setting is described twice. A module whose form alter is only cosmetic needs no alter.
 
