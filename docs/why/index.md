@@ -13,7 +13,7 @@ Each new way in writes the input, the checks and the permission again, and nothi
 A module describes its data once, with its rules, and names the actions on it, each with the permission it asks. Config, plugin settings and content are described the same way. Everything else reads that description:
 
 - **Every way in runs the same operation.** A form, a Tool API tool, an HTTP endpoint and a Drush command accept the same values, refuse the same ones with the same message.
-- **The permission cannot be forgotten.** Today a new way in is protected only if its author remembers to check. An operation's permission is asked wherever the operation runs, so a new way in has no check of its own to leave out.
+- **The permission is not left to each author.** Today a new way in is protected only if its author remembers to check. A way in that runs an operation through the runner has its permission and access asked first, with no check of its own to write.
 - **A caller can read the rules first.** Each operation has a schema a client or an agent reads before it calls, and an operation can run without writing, to say what would change or be refused.
 - **A site can list what can be done on it.** Every operation, with its input and its permission, is in one list, which an AI agent or an admin interface can read to find out what it may offer.
 - **An extension reaches every way in.** A module adds its key to the description, and it is in the Tool API tool, the HTTP endpoint and Drush, and in the form once it is generated.

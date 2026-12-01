@@ -32,7 +32,7 @@ What is written several times today, or not at all, could come from one descript
 | **Ways in** | A Tool API tool, an HTTP endpoint and a Drush command are each written separately, with their own input | Derived from the operations: each is one way to run the same operation |
 | **The contract** | Each way in describes its own input, if it describes it at all | One document per operation, which every way in and every client reads. An alter on the description, such as another module adding a key or narrowing a rule, shows up in all of them alike. A form alter changes one form. |
 | **Dry run** | Rare: a form's checks and its save are tied to the form, so no other way in can check without saving | Every operation can run without writing and answer what would change and what would be refused |
-| **Observability** | Each way in logs, or not, on its own | Every write goes through one runner, so one place can record who ran what, through which way in, and what was refused |
+| **Observability** | Each way in logs, or not, on its own | Every write through an operation goes through one pipeline, so one place can record which values were written and which were refused |
 | **Component forms** | Canvas matches each component prop's JSON Schema to a field type and widget, which edit and store the value. A shape no core field type matches, such as a duration, needs a module to supply one. | A component's props schema is read as a structure, so its form is drawn the same way as any other. The proof of concept places a component in a block this way. |
 
 !!! question "TBD"
