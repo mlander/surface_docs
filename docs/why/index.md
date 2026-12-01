@@ -8,7 +8,7 @@ Config and plugin settings have no equivalent. Config schema says what is stored
 
 ## What that costs today
 
-Drush, HTTP clients, ECA and AI agents change the same data, and none of them can use what the form knows. Each new way in writes the input, the checks and the permission again, and nothing makes the copies agree. A caller cannot read what will be accepted, so it learns by being refused. A module that extends a form extends that form only. Most configuration has no write API at all, so a decoupled site sends an administrator back to a Drupal form or writes its own endpoint.
+Drush, HTTP clients, ECA and AI agents change the same data, and none of them can use what the form knows. Each new way in writes the input, the checks and the permission again, and nothing makes the copies agree. A caller cannot read what will be accepted, so it learns by being refused. Worse, where a way in leaves a check out, bad data is not refused at all: `Config::save()` casts values to their schema types and runs no constraints. A module that extends a form extends that form only. Most configuration has no write API at all, so a decoupled site sends an administrator back to a Drupal form or writes its own endpoint.
 
 ## What one description changes
 
