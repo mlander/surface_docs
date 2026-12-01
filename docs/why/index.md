@@ -8,7 +8,7 @@ Config and plugin settings have no equivalent. Config schema says what is stored
 
 ## What that costs today
 
-Drush, HTTP clients, ECA and AI agents change the same data, and none of them can use what the form knows. Each new way in writes the input, the checks and the permission again, and nothing makes the copies agree. A caller cannot read what will be accepted, so it learns by being refused. Worse, bad data may not be refused at all. Config schema does not have to state every restriction, so a rule often exists only in a form's validation, where no other way in runs it. Where the schema does state a constraint, `Config::save()` does not run it. A module that extends a form extends that form only. Most configuration has no write API at all, so a decoupled site sends an administrator back to a Drupal form or writes its own endpoint.
+Drush, HTTP clients, ECA and AI agents change the same data, and each writes the input, the checks and the permission again. Nothing makes the copies agree. A caller learns what is accepted by being refused, or worse, bad data is not refused at all. Config schema does not have to state every restriction, so a rule often exists only in a form's validation. Where the schema does state a constraint, `Config::save()` does not run it. A module that extends a form extends that form only. Most configuration has no write API at all, so a decoupled site sends an administrator back to a Drupal form or writes its own endpoint.
 
 ## What one description changes
 
@@ -72,12 +72,12 @@ Drush, HTTP clients, ECA and AI agents change the same data, and none of them ca
 <text x="305" y="472.0" class="s" text-anchor="middle">one permission per operation</text>
 <path d="M420 436 H456" class="line" marker-end="url(#dia-why)"/>
 </svg>
-<figcaption>Today each way in is written by hand, with rules of its own. A resource is written once, and the form, the Drush command, the HTTP endpoint and the Tool API tool are all generated from it. A hand-written form keeps working beside it.</figcaption>
+<figcaption>Four ways in with rules of their own, or one resource that all four are generated from. A hand-written form keeps working beside it.</figcaption>
 </figure>
 
 **A safer site.**
 
-- **The same checks at every way in.** A generated form, an HTTP endpoint, a Drush command and a Tool API tool accept the same values and refuse the same ones.
+- **The same checks.** A value refused at one way in is refused at all of them.
 - **The permission is not left to each author.** Today a new way in is protected only if its author remembers to check. A way in that runs an operation through the runner has its permission and access asked first, with no check of its own to write.
 
 **Clients and AI agents that can find out before they act.**
@@ -86,15 +86,14 @@ Drush, HTTP clients, ECA and AI agents change the same data, and none of them ca
 - **What will be accepted.** Each operation has a schema to read before calling it.
 - **What would happen.** A write can be run without saving, and answers what would change and what would be refused ([dry runs](../concepts/resources-operations.md#dry-run)).
 
-**Less for a module to write and maintain.**
+**Less for a module to maintain.**
 
-- **No way in written by hand.** Each is derived, and the form can be generated too when the module chooses.
 - **Rules tested once.** A rule in a form is tested by building and submitting the form. An operation is tested without one, and every way in uses the rules that were tested.
-- **An extension that reaches everything.** A module adds its key to the description once. It is then in the Tool API tool, the HTTP endpoint and Drush, and in the form once it is generated.
+- **An extension that reaches everything.** A module adds its key to the description once, and every way in has it, the form included once it is generated.
 
 ## API-first
 
-When the form comes first, whoever adds an API later has to find the rules in the form and write them again. When the operation comes first, the form and the API read the same rules, and the API is there as soon as the operation is declared. A decoupled front end can place a block or save the site settings under the permission core's own page asks.
+The API is there as soon as an operation is declared, instead of being added to a form later. A decoupled front end can place a block or save the site settings under the permission core's own page asks.
 
 The description is served as JSON Schema, and every endpoint is in one OpenAPI document ([HTTP and OpenAPI](../concepts/resources-operations.md#http)). Both are standards that tools outside Drupal already read:
 
@@ -122,5 +121,5 @@ Little at the start, and nothing of a module that does not want it. A module add
 ## Questions readers bring
 
 - **[Why not Tool API?](not-tool-api.md)** Tool API has a role in this. Surface takes its idea one step further.
-- **[Why not forms from config schema?](not-config-schema-forms.md)** Config schema says what is stored. A form says what someone may do. And why one more description is the way to stop writing the others by hand.
+- **[Why not forms from config schema?](not-config-schema-forms.md)** Why one more description is the way to stop writing the others by hand.
 - **[What it builds on](builds-on.md).** Constraint plugins, JSON Schema, Form API and the rest, as they are, and what could be written once in place of several times.
