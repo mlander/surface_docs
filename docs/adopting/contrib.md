@@ -28,6 +28,37 @@ A form alter changes one form. Once the owner has a resource, a Tool API tool, a
 
 An alter of the resource adds the same setting to the contract.
 
+<figure class="diagram">
+<svg viewBox="0 0 560 254" role="img" aria-label="A form alter reaches only the owner's form. An alter of the resource reaches the Tool API tool, the HTTP endpoint and Drush, and the form once it is generated, from rung 3.">
+<defs><marker id="dia-alter" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 8 4 0 8z" class="head"/></marker></defs>
+<rect x="1" y="2" width="190" height="52" rx="4" class=""/>
+<text x="14" y="24" class="b" text-anchor="start">Form alter</text>
+<text x="14" y="42" class="s" text-anchor="start">hook_form_alter()</text>
+<rect x="1" y="134" width="190" height="52" rx="4" class="accent fill"/>
+<text x="14" y="156" class="b" text-anchor="start">Alter of the resource</text>
+<text x="14" y="174" class="s" text-anchor="start">alterInputs()</text>
+<rect x="369" y="2" width="190" height="52" rx="4" class=""/>
+<text x="382" y="24" class="b" text-anchor="start">Owner's form</text>
+<text x="382" y="42" class="s" text-anchor="start">hand-written at rung 1</text>
+<rect x="369" y="68" width="190" height="52" rx="4" class=""/>
+<text x="382" y="90" class="b" text-anchor="start">Tool API tool</text>
+<text x="382" y="108" class="s" text-anchor="start">its input schema</text>
+<rect x="369" y="134" width="190" height="52" rx="4" class=""/>
+<text x="382" y="156" class="b" text-anchor="start">HTTP endpoint</text>
+<text x="382" y="174" class="s" text-anchor="start">its OpenAPI document</text>
+<rect x="369" y="200" width="190" height="52" rx="4" class=""/>
+<text x="382" y="222" class="b" text-anchor="start">Drush</text>
+<text x="382" y="240" class="s" text-anchor="start">the input it accepts</text>
+<path d="M191 28 H365" class="line" marker-end="url(#dia-alter)"/>
+<path d="M191 154 C290 154 270 94 365 94" class="line" marker-end="url(#dia-alter)"/>
+<path d="M191 160 H365" class="line" marker-end="url(#dia-alter)"/>
+<path d="M191 166 C290 166 270 226 365 226" class="line" marker-end="url(#dia-alter)"/>
+<path d="M191 148 C300 148 250 42 365 42" class="line read" marker-end="url(#dia-alter)"/>
+<text x="240" y="78" class="s" text-anchor="end">from rung 3</text>
+</svg>
+<figcaption>A form alter reaches one form. An alter of the resource reaches every other way in, and the form too once it is generated (dashed).</figcaption>
+</figure>
+
 The two examples below come from [`surface_examples_extras`](https://git.drupalcode.org/project/surface/-/tree/c72ad42a/modules/surface_examples_extras), an example module in the proof of concept. It stands in for a contributed module that adds settings to core's content types: here, a list of audience tags, which says who content of that type is written for. It adds them both ways, so the two can be compared.
 
 ### Example, today: altering the content type form

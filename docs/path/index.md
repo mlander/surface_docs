@@ -12,6 +12,43 @@ The proof of concept has an example of each kind of data below. They show that t
 | [Content entities](#content-entities) | The foundation |
 | [Generated forms](#generated-forms) | The kind of data the form edits |
 
+<figure class="diagram">
+<svg viewBox="0 0 560 266" role="img" aria-label="The foundation leads to simple config, config entities and content entities. Plugin settings need only Portable Schema. Config that holds plugins needs config entities and plugin settings.">
+<defs><marker id="dia-path" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 8 4 0 8z" class="head"/></marker></defs>
+<rect x="1" y="2" width="178" height="262" rx="4" class="accent fill"/>
+<text x="14" y="24" class="b" text-anchor="start">The foundation</text>
+<rect x="12" y="48" width="156" height="136" rx="4" class=""/>
+<text x="24" y="98" class="b" text-anchor="start">Structures,</text>
+<text x="24" y="120" class="b" text-anchor="start">resources and</text>
+<text x="24" y="142" class="b" text-anchor="start">operations</text>
+<rect x="12" y="200" width="156" height="52" rx="4" class=""/>
+<text x="24" y="231" class="b" text-anchor="start">Portable Schema</text>
+<rect x="232" y="2" width="146" height="52" rx="4" class=""/>
+<text x="245" y="24" class="b" text-anchor="start">Simple config</text>
+<text x="245" y="42" class="s" text-anchor="start">site information</text>
+<rect x="232" y="68" width="146" height="52" rx="4" class=""/>
+<text x="245" y="90" class="b" text-anchor="start">Content entities</text>
+<text x="245" y="108" class="s" text-anchor="start">nodes</text>
+<rect x="232" y="134" width="146" height="52" rx="4" class=""/>
+<text x="245" y="156" class="b" text-anchor="start">Config entities</text>
+<text x="245" y="174" class="s" text-anchor="start">content types</text>
+<rect x="232" y="200" width="146" height="52" rx="4" class=""/>
+<text x="245" y="222" class="b" text-anchor="start">Plugin settings</text>
+<text x="245" y="240" class="s" text-anchor="start">a block's settings</text>
+<rect x="428" y="157" width="131" height="72" rx="4" class=""/>
+<text x="441" y="180" class="b" text-anchor="start">Config that</text>
+<text x="441" y="198" class="b" text-anchor="start">holds plugins</text>
+<text x="441" y="217" class="s" text-anchor="start">placed blocks</text>
+<path d="M179 28 H228" class="line" marker-end="url(#dia-path)"/>
+<path d="M179 94 H228" class="line" marker-end="url(#dia-path)"/>
+<path d="M179 160 H228" class="line" marker-end="url(#dia-path)"/>
+<path d="M168 226 H228" class="line" marker-end="url(#dia-path)"/>
+<path d="M378 160 C408 160 396 184 424 184" class="line" marker-end="url(#dia-path)"/>
+<path d="M378 226 C408 226 396 202 424 202" class="line" marker-end="url(#dia-path)"/>
+</svg>
+<figcaption>What each piece needs first. A generated form is the last part of each kind, when wanted.</figcaption>
+</figure>
+
 Simple config comes first because it is the simplest, and config entities before plugin settings because most settings people edit are config entities. Content entities go beside all of these, because what they still need is different.
 
 ## The foundation {#foundation}

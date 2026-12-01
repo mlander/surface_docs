@@ -9,6 +9,44 @@ A resource is a thing with identity and storage: a config object, a placed block
 
 Entity types already have most of this: storage, access per field and, for content entities, validation that JSON:API and REST run on a write. A simple config object has none of it. Its form class holds the checks and its route holds the permission, so a Drush command, a config action or an agent that writes the same settings asks no permission and runs no validation unless its author wrote them. Operations give a config object named actions, each with a permission, and validates a write through one against its config schema before it saves.
 
+<figure class="diagram">
+<svg viewBox="0 0 560 384" role="img" aria-label="An operation asks the permission and access, takes the input, checks the rules, has storage prepare the write, and then saves. A refusal can come from any step before the save. A dry run stops after storage has prepared.">
+<defs><marker id="dia-run" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 8 4 0 8z" class="head"/></marker></defs>
+<text x="280" y="14" class="s" text-anchor="middle">generated form, Tool API tool, HTTP or Drush</text>
+<path d="M280 20 V40" class="line" marker-end="url(#dia-run)"/>
+<rect x="150" y="42" width="260" height="52" rx="4" class=""/>
+<text x="163" y="64" class="b" text-anchor="start">Permission and access</text>
+<text x="163" y="82" class="s" text-anchor="start">may this account do this?</text>
+<path d="M280 94 V112" class="line" marker-end="url(#dia-run)"/>
+<path d="M410 68 H450" class="line read"/>
+<rect x="150" y="114" width="260" height="52" rx="4" class=""/>
+<text x="163" y="136" class="b" text-anchor="start">Input</text>
+<text x="163" y="154" class="s" text-anchor="start">unknown keys refused, values cast</text>
+<path d="M280 166 V184" class="line" marker-end="url(#dia-run)"/>
+<path d="M410 140 H450" class="line read"/>
+<rect x="150" y="186" width="260" height="52" rx="4" class=""/>
+<text x="163" y="208" class="b" text-anchor="start">Rules</text>
+<text x="163" y="226" class="s" text-anchor="start">each key, and between keys</text>
+<path d="M280 238 V256" class="line" marker-end="url(#dia-run)"/>
+<path d="M410 212 H450" class="line read"/>
+<rect x="150" y="258" width="260" height="52" rx="4" class=""/>
+<text x="163" y="280" class="b" text-anchor="start">Storage prepares</text>
+<text x="163" y="298" class="s" text-anchor="start">its checks on what would be saved</text>
+<path d="M280 310 V328" class="line" marker-end="url(#dia-run)"/>
+<path d="M410 284 H450" class="line read"/>
+<rect x="150" y="330" width="260" height="52" rx="4" class="accent fill"/>
+<text x="163" y="352" class="b" text-anchor="start">Storage saves</text>
+<text x="163" y="370" class="s" text-anchor="start">the only step that writes</text>
+<path d="M450 68 V284" class="line read"/>
+<text x="462" y="172" class="s" text-anchor="start">refused,</text>
+<text x="462" y="190" class="s" text-anchor="start">nothing written</text>
+<path d="M150 284 H112" class="line" marker-end="url(#dia-run)"/>
+<text x="104" y="280" class="s" text-anchor="end">a dry run</text>
+<text x="104" y="298" class="s" text-anchor="end">stops here</text>
+</svg>
+<figcaption>Whichever way an operation is called, the same steps run in the same order.</figcaption>
+</figure>
+
 ## Operations
 
 A resource sits beside the forms a module already has. Each form is one operation, and the forms keep working at their own routes. Two shapes cover most of core.
