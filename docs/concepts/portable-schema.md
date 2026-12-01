@@ -11,6 +11,45 @@ Portable Schema is how a [structure](structures.md) is written down and served. 
 
 A client that wants to send a valid write should learn the rules before it sends, not by being refused. Today core's serialization module describes what a normalizer outputs, and nothing describes what an operation on a config object or an entity accepts. Each [operation](resources-operations.md) serves a schema of what it accepts, composed from the keys its module declares and the ones that are read. A Tool API tool, a headless form and the OpenAPI document then read the same schema.
 
+<figure class="diagram">
+<svg viewBox="0 0 560 266" role="img" aria-label="One Portable Schema document per operation describes the input of a generated form, a Tool API tool, an HTTP endpoint and Drush, and each of them runs the same operation.">
+<defs><marker id="dia-doors" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 8 4 0 8z" class="head"/></marker></defs>
+<rect x="1" y="72" width="142" height="122" rx="4" class="accent fill"/>
+<text x="15" y="98" class="b" text-anchor="start">Portable Schema</text>
+<text x="15" y="122" class="s" text-anchor="start">one schema per</text>
+<text x="15" y="139" class="s" text-anchor="start">operation, of the</text>
+<text x="15" y="156" class="s" text-anchor="start">input it accepts</text>
+<rect x="440" y="72" width="119" height="122" rx="4" class=""/>
+<text x="454" y="98" class="b" text-anchor="start">Operation</text>
+<text x="454" y="122" class="s" text-anchor="start">permission</text>
+<text x="454" y="142" class="s" text-anchor="start">checks</text>
+<text x="454" y="162" class="s" text-anchor="start">storage</text>
+<rect x="202" y="2" width="180" height="52" rx="4" class=""/>
+<text x="214" y="24" class="b" text-anchor="start">Generated form</text>
+<text x="214" y="42" class="s" text-anchor="start">the elements it draws</text>
+<path d="M143 109 C180 109 162 28 198 28" class="line" marker-end="url(#dia-doors)"/>
+<path d="M382 28 C418 28 400 109 436 109" class="line" marker-end="url(#dia-doors)"/>
+<rect x="202" y="72" width="180" height="52" rx="4" class=""/>
+<text x="214" y="94" class="b" text-anchor="start">Tool API tool</text>
+<text x="214" y="112" class="s" text-anchor="start">its input schema</text>
+<path d="M143 125 C180 125 162 98 198 98" class="line" marker-end="url(#dia-doors)"/>
+<path d="M382 98 C418 98 400 125 436 125" class="line" marker-end="url(#dia-doors)"/>
+<rect x="202" y="142" width="180" height="52" rx="4" class=""/>
+<text x="214" y="164" class="b" text-anchor="start">HTTP endpoint</text>
+<text x="214" y="182" class="s" text-anchor="start">its OpenAPI document</text>
+<path d="M143 141 C180 141 162 168 198 168" class="line" marker-end="url(#dia-doors)"/>
+<path d="M382 168 C418 168 400 141 436 141" class="line" marker-end="url(#dia-doors)"/>
+<rect x="202" y="212" width="180" height="52" rx="4" class=""/>
+<text x="214" y="234" class="b" text-anchor="start">Drush</text>
+<text x="214" y="252" class="s" text-anchor="start">the input it accepts</text>
+<path d="M143 157 C180 157 162 238 198 238" class="line" marker-end="url(#dia-doors)"/>
+<path d="M382 238 C418 238 400 157 436 157" class="line" marker-end="url(#dia-doors)"/>
+<text x="160" y="24" class="s" text-anchor="middle">describes</text>
+<text x="416" y="24" class="s" text-anchor="middle">runs</text>
+</svg>
+<figcaption>Each way in reads the same schema, and each runs the same operation, with the same permission and checks.</figcaption>
+</figure>
+
 As an example, these are two keys in the document for saving core's site information settings, whose PHP is on [Structures](structures.md#declared-in-code). They are plain JSON Schema with one extension keyword, `portable-check`, naming a constraint the server also runs:
 
 ```json

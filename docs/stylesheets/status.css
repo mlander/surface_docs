@@ -36,3 +36,48 @@
   border-color: #66bb6a;
   color: #66bb6a;
 }
+
+/* The diagrams on the concept pages: inline SVG, in the page's colors. */
+.md-typeset figure.diagram {
+  width: 100%;
+  margin: 1.5em 0;
+}
+.diagram svg {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  margin: 0 auto;
+}
+.diagram rect {
+  fill: none;
+  stroke: var(--md-default-fg-color--light);
+}
+.diagram rect.accent {
+  stroke: var(--md-typeset-a-color);
+  stroke-width: 1.5;
+}
+.diagram rect.fill {
+  fill: var(--md-code-bg-color);
+}
+.diagram text {
+  fill: var(--md-default-fg-color);
+  font-size: 13px;
+}
+.diagram text.b {
+  font-size: 14px;
+  font-weight: 700;
+}
+.diagram text.s {
+  fill: var(--md-default-fg-color--light);
+}
+.diagram .line {
+  fill: none;
+  stroke: var(--md-default-fg-color--light);
+}
+.diagram .read {
+  stroke-dasharray: 4 3;
+}
+.diagram .head {
+  fill: var(--md-default-fg-color--light);
+}
