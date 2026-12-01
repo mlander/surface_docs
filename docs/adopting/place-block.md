@@ -58,7 +58,7 @@ An example of what the list of block plugins might look like. `surface_component
 
 ## A block that declares its structure {#component-block}
 
-As an example, take a block that lets a site builder place a component. They choose one of the site's [single-directory components](https://www.drupal.org/docs/develop/theming-drupal/using-single-directory-components), such as a card or a banner, and fill in its props and slots. The proof of concept has such a block, `surface_component`, in its example module [`surface_examples_component_block`](https://git.drupalcode.org/project/surface/-/tree/19b93725/modules/surface_examples_component_block).
+As an example, take a block that lets a site builder place a component. They choose one of the site's [single-directory components](https://www.drupal.org/docs/develop/theming-drupal/using-single-directory-components), such as a card or a banner, and fill in its props and slots. The proof of concept has such a block, `surface_component`, in its example module [`surface_examples_component_block`](https://git.drupalcode.org/project/surface/-/tree/8d5c20a6/modules/surface_examples_component_block).
 
 Each component has its own props and slots, and which components exist depends on the site. Config schema written with the block cannot list them, so it leaves both unchecked:
 
