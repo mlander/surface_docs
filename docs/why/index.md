@@ -25,7 +25,7 @@ Drush, HTTP clients, ECA and AI agents change the same data, and none of them ca
 
 **Less for a module to write and maintain.**
 
-- **One class in place of several.** Each way in is derived, and the form can be generated too when the module chooses.
+- **No way in written by hand.** Each is derived, and the form can be generated too when the module chooses.
 - **Rules tested once.** A rule in a form is tested by building and submitting the form. An operation is tested without one, and every way in uses the rules that were tested.
 - **An extension that reaches everything.** A module adds its key to the description once. It is then in the Tool API tool, the HTTP endpoint and Drush, and in the form once it is generated.
 
@@ -54,7 +54,7 @@ It also has to be there to rely on. A module can drop a hand-written form or a T
 
 ## What it asks
 
-Little at the start, and nothing of a module that does not want it. A module adds one class beside the code it has. Its forms, routes, config schema and stored data do not change, and each later step is its own choice ([Adopting it](../adopting/index.md)). Core takes a small foundation first, then one kind of data at a time, each useful without the next ([The path into core](../path/index.md)).
+Little at the start, and nothing of a module that does not want it. A module adds a resource class beside the code it has, and for simple config a storage class. Its forms, routes, config schema and stored data do not change, and each later step is its own choice ([Adopting it](../adopting/index.md)). Core takes a small foundation first, then one kind of data at a time, each useful without the next ([The path into core](../path/index.md)).
 
 ## Questions readers bring
 
