@@ -17,17 +17,13 @@ For a field type's settings, `field_add` reads the config schema, the only descr
 The field resource is declared once, for every field type; in core it would sit in the field module. Identity, storage and access are on the class:
 
 ```php
---8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:53:58"
+--8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:56:61"
 ```
 
 The three operations are methods on the class. A method's parameters are what the caller names up front: the entity type and the bundle, and for `create` and `update` the field too:
 
 ```php
-  #[Operation('create',
---8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:92:96"
-    omits: ['storage'],
---8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:97:97"
-  public static function create(string $entity_type, string $bundle, string $field_name): OperationContext {
+--8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:75:82"
     return new OperationContext('create', creates: TRUE, known: [
       'entity_type' => $entity_type,
       'bundle' => $bundle,
@@ -37,26 +33,14 @@ The three operations are methods on the class. A method's parameters are what th
 ```
 
 ```php
-  #[Operation('create_with_storage',
-    label: new TranslatableMarkup('Create a new field'),
-    description: new TranslatableMarkup('Creates a field and its storage, and adds it to a bundle of an entity type, under a machine name the caller chooses.'),
---8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:70:73"
-  public static function createWithStorage(string $entity_type, string $bundle): OperationContext {
-    return new OperationContext('create_with_storage', creates: TRUE, known: [
-      'entity_type' => $entity_type,
-      'bundle' => $bundle,
-    ]);
+--8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:105:116"
+    return $context->withChild('storage', $storage);
   }
 ```
 
 ```php
---8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:111:112"
-    description: new TranslatableMarkup('Changes a field, named by its entity type, bundle and machine name, which stay as they are.'),
---8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:114:114"
-    omits: ['storage'],
---8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:115:116"
-    return self::create($entity_type, $bundle, $field_name)
-      ->withId('update', creates: FALSE);
+--8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:127:132"
+    return self::create($entity_type, $bundle, $field_name)->withId('update', creates: FALSE);
   }
 ```
 
@@ -65,7 +49,7 @@ Each asks `administer %entity_type fields`, the permission Field UI already defi
 The keys are declared once, in `defineInputs()`, and every operation reads them. The first four say which field it is, and those the operation already knows are fixed:
 
 ```php
---8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:144:201"
+--8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:160:217"
 ```
 
 `settings` depends on `field_type`. A field type that declares its settings structure uses it. Every other field type has its settings read from its config schema, `field.field_settings.<field type>`, so the Tool API tools can add any field Field UI can.
@@ -127,7 +111,7 @@ The operations become `surface:field.instance:create`, `surface:field.instance:c
 
 A tool can tell its caller only what it can read itself. The difference here is what there is to read about the address settings, not which tool reads it.
 
-Say the caller, such as an AI agent, wants three things from an address field: only the United States and Canada, a required organization, and a hidden last name. Before it calls a tool, all it has is the tool's input schema. The proof of concept's [comparison test](https://git.drupalcode.org/project/surface/-/blob/b6564983/modules/surface_examples_field/COMPARISON.md) generates both schemas below.
+Say the caller, such as an AI agent, wants three things from an address field: only the United States and Canada, a required organization, and a hidden last name. Before it calls a tool, all it has is the tool's input schema. The proof of concept's [comparison test](https://git.drupalcode.org/project/surface/-/blob/c72ad42a/modules/surface_examples_field/COMPARISON.md) generates both schemas below.
 
 ### Before: config schema
 
