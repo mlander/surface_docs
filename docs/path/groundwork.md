@@ -21,4 +21,4 @@ A condition can only make a rule stricter, so a reader that ignores it is looser
 
 ## Where it stands
 
-Three items are in core's queue: defaults ([#3620920](https://www.drupal.org/project/drupal/issues/3620920)), examples ([#3620922](https://www.drupal.org/project/drupal/issues/3620922)), and constraints written as JSON Schema keywords ([#3627330](https://www.drupal.org/project/drupal/issues/3627330)). The rest are drafted in the proof of concept's [core gaps](https://git.drupalcode.org/project/surface/-/blob/8e638add/docs/core-gaps.md#step-1-facts-on-a-data-definition), where each is working code today.
+Three items are in core's queue: defaults ([#3620920](https://www.drupal.org/project/drupal/issues/3620920)), examples ([#3620922](https://www.drupal.org/project/drupal/issues/3620922)), and constraints written as JSON Schema keywords ([#3627330](https://www.drupal.org/project/drupal/issues/3627330)). The rest are drafted in the proof of concept's [core gaps](https://git.drupalcode.org/project/surface/-/blob/19b93725/docs/core-gaps.md#step-1-facts-on-a-data-definition), where each is working code today.

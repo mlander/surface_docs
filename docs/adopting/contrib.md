@@ -59,7 +59,7 @@ An alter of the resource adds the same setting to the contract.
 <figcaption>A form alter reaches one form. An alter of the resource reaches every other way in, and the form too once it is generated (dashed).</figcaption>
 </figure>
 
-The two examples below come from [`surface_examples_extras`](https://git.drupalcode.org/project/surface/-/tree/8e638add/modules/surface_examples_extras), an example module in the proof of concept. It stands in for a contributed module that adds settings to core's content types: here, a list of audience tags, which says who content of that type is written for. It adds them both ways, so the two can be compared.
+The two examples below come from [`surface_examples_extras`](https://git.drupalcode.org/project/surface/-/tree/19b93725/modules/surface_examples_extras), an example module in the proof of concept. It stands in for a contributed module that adds settings to core's content types: here, a list of audience tags, which says who content of that type is written for. It adds them both ways, so the two can be compared.
 
 ### Example, today: altering the content type form
 
@@ -81,7 +81,7 @@ Its element validator splits the text on commas, lower cases each tag and checks
 
 ### Example, the ask: adding it to the contract
 
-This is what it would add once content types have a resource. Core has none today, so the proof of concept supplies one, `NodeTypeResource`, in a second example module, [`surface_examples_node_type`](https://git.drupalcode.org/project/surface/-/tree/8e638add/modules/surface_examples_node_type). In core, that resource would be the node module's.
+This is what it would add once content types have a resource. Core has none today, so the proof of concept supplies one, `NodeTypeResource`, in a second example module, [`surface_examples_node_type`](https://git.drupalcode.org/project/surface/-/tree/19b93725/modules/surface_examples_node_type). In core, that resource would be the node module's.
 
 The ask is one class. `#[Alters]` names the resource it adds to, and `alterInputs()` declares the setting: its type, its label and the check each tag has to pass. `NodeTypeReviewSettings` is the example module's own class of setting names:
 
