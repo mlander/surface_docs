@@ -108,9 +108,6 @@ A key whose value follows from other keys, such as a machine name from a label, 
 
 It is checked by its own rules like any key, and a refusal names the keys it came from, since those are what the caller can change. A value that needs a service or the clock, such as a changed time, is not a computed key. Storage adds it.
 
-!!! question "TBD"
-    The proof of concept allows a computed key on a resource only. The direction is that a structure and a resource are declared with one builder, and a resource adds only identity, storage and operations.
-
 ## Alter/Extend structures {#another-module}
 
 A module adds its own keys to another module's structure in an alter class. It may narrow the owner's rules, never widen them. Its keys are stored under `third_party_settings.<module>`, so the owner's storage and schema never need to know them. Config entities already have this place, and simple config would get it ([the path into core](../path/index.md)).
