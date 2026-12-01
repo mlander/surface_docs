@@ -1,10 +1,14 @@
+---
+human_reviewed: 2026-12-01
+---
+
 # Why
 
 A module should describe its data, its rules and its actions once. A form, an HTTP endpoint, a Drush command and a Tool API tool can then all come from that description, with the same checks and the same permission.
 
 Core already works much like this for content. Field definitions carry constraints, entities and fields have access of their own, and content forms and JSON:API run the same validation. A new content type can be read and written over JSON:API with no code written for it.
 
-Config and plugin settings have no equivalent. Config schema says what is stored. Which keys an action takes, who may take it, which values it accepts and how what is entered becomes what is stored are mostly in a form, in PHP that nothing else can read or run.
+Config and plugin settings have much less. Config entities have access of their own, but no action on them says what it accepts. Config schema says what is stored. Which keys an action takes, who may take it, which values it accepts and how what is entered becomes what is stored are mostly in a form, in PHP that nothing else can read or run.
 
 ## What that costs today
 
