@@ -6,12 +6,7 @@ When forms were the main way to change a site, that worked. Drush, HTTP clients,
 
 ## What that costs today
 
-- **The same setting is written several times.** A block's setting is in its config schema, its defaults, its form element, its check and the code that copies it to storage. Nothing makes the copies agree.
-- **A check runs in one place.** The front page must be a path the account may visit. Core checks that in the site information form, so `drush config:set` sets the front page without it.
-- **Each new way in starts over.** A Tool API tool, an HTTP endpoint or a Drush command writes its own input, its own checks and its own permission. Tool Belt's `field_add` and `field_update` take the same label and describe it differently.
-- **A caller cannot find out what is accepted.** The address module stores each override of an address property as a string. Its form knows the string is `hidden`, `optional` or `required`. Config schema does not, so a Tool API tool reading it cannot say ([both are compared](../adopting/fields-and-tools.md#compared)).
-- **Most configuration has no write API.** JSON:API and REST write content. They read config entities and refuse to write them, and they do not serve simple config at all. A decoupled site has to send an administrator back to a Drupal form, or write its own endpoint.
-- **A module that extends another extends one form.** A setting added to content types with a form alter is in that form only. A Tool API tool for content types does not have it.
+Each new way in writes the input, the checks and the permission again, and nothing makes the copies agree. A caller cannot read what will be accepted, so it learns by being refused. A module that extends a form extends that form only. Most configuration has no write API at all, so a decoupled site sends an administrator back to a Drupal form or writes its own endpoint.
 
 ## What one description changes
 
