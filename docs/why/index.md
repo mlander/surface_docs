@@ -12,6 +12,60 @@ Drush, HTTP clients, ECA and AI agents change the same data, and none of them ca
 
 ## What one description changes
 
+<figure class="diagram">
+<svg viewBox="0 0 560 458" role="img" aria-label="Today a form, a Drush command, an HTTP endpoint and a Tool API tool each have their own input, checks and permission before storage. With a resource, all four are derived from it and go through its one input, checks and permission to storage.">
+<defs><marker id="dia-why" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 8 4 0 8z" class="head"/></marker></defs>
+<text x="1" y="14" class="b" text-anchor="start">Today</text>
+<rect x="459" y="28" width="100" height="184" rx="4" class=""/>
+<text x="509" y="125.0" class="b" text-anchor="middle">Storage</text>
+<rect x="1" y="28" width="150" height="40" rx="4" class=""/>
+<text x="14" y="53" class="b" text-anchor="start">Form</text>
+<path d="M151 48 H187" class="line" marker-end="url(#dia-why)"/>
+<rect x="190" y="28" width="230" height="40" rx="4" class="fill"/>
+<text x="305" y="53" class="s" text-anchor="middle">its own input, checks, permission</text>
+<path d="M420 48 H456" class="line" marker-end="url(#dia-why)"/>
+<rect x="1" y="76" width="150" height="40" rx="4" class=""/>
+<text x="14" y="101" class="b" text-anchor="start">Drush command</text>
+<path d="M151 96 H187" class="line" marker-end="url(#dia-why)"/>
+<rect x="190" y="76" width="230" height="40" rx="4" class="fill"/>
+<text x="305" y="101" class="s" text-anchor="middle">its own input, checks, permission</text>
+<path d="M420 96 H456" class="line" marker-end="url(#dia-why)"/>
+<rect x="1" y="124" width="150" height="40" rx="4" class=""/>
+<text x="14" y="149" class="b" text-anchor="start">HTTP endpoint</text>
+<path d="M151 144 H187" class="line" marker-end="url(#dia-why)"/>
+<rect x="190" y="124" width="230" height="40" rx="4" class="fill"/>
+<text x="305" y="149" class="s" text-anchor="middle">its own input, checks, permission</text>
+<path d="M420 144 H456" class="line" marker-end="url(#dia-why)"/>
+<rect x="1" y="172" width="150" height="40" rx="4" class=""/>
+<text x="14" y="197" class="b" text-anchor="start">Tool API tool</text>
+<path d="M151 192 H187" class="line" marker-end="url(#dia-why)"/>
+<rect x="190" y="172" width="230" height="40" rx="4" class="fill"/>
+<text x="305" y="197" class="s" text-anchor="middle">its own input, checks, permission</text>
+<path d="M420 192 H456" class="line" marker-end="url(#dia-why)"/>
+<text x="1" y="258" class="b" text-anchor="start">With a resource</text>
+<rect x="459" y="272" width="100" height="184" rx="4" class=""/>
+<text x="509" y="369.0" class="b" text-anchor="middle">Storage</text>
+<rect x="1" y="272" width="150" height="40" rx="4" class=""/>
+<text x="14" y="297" class="b" text-anchor="start">Generated form</text>
+<path d="M151 292 H187" class="line" marker-end="url(#dia-why)"/>
+<rect x="1" y="320" width="150" height="40" rx="4" class=""/>
+<text x="14" y="345" class="b" text-anchor="start">Drush</text>
+<path d="M151 340 H187" class="line" marker-end="url(#dia-why)"/>
+<rect x="1" y="368" width="150" height="40" rx="4" class=""/>
+<text x="14" y="393" class="b" text-anchor="start">HTTP endpoint</text>
+<path d="M151 388 H187" class="line" marker-end="url(#dia-why)"/>
+<rect x="1" y="416" width="150" height="40" rx="4" class=""/>
+<text x="14" y="441" class="b" text-anchor="start">Tool API tool</text>
+<path d="M151 436 H187" class="line" marker-end="url(#dia-why)"/>
+<rect x="190" y="272" width="230" height="184" rx="4" class="accent fill"/>
+<text x="305" y="352.0" class="b" text-anchor="middle">Resource</text>
+<text x="305" y="374.0" class="s" text-anchor="middle">one input, one set of checks,</text>
+<text x="305" y="392.0" class="s" text-anchor="middle">one permission per operation</text>
+<path d="M420 364 H456" class="line" marker-end="url(#dia-why)"/>
+</svg>
+<figcaption>Today each way in is written by hand, with rules of its own. With a resource, each is derived and the rules are in one place. A hand-written form keeps working beside it.</figcaption>
+</figure>
+
 **A safer site.**
 
 - **The same checks at every way in.** A generated form, an HTTP endpoint, a Drush command and a Tool API tool accept the same values and refuse the same ones.
