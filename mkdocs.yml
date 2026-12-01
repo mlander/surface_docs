@@ -72,6 +72,7 @@ nav:
       - Structures: concepts/structures.md
       - Resources and operations: concepts/resources-operations.md
       - Portable Schema: concepts/portable-schema.md
+      - Other concepts: concepts/other.md
   - Why:
       - why/index.md
       - Why not Tool API: why/not-tool-api.md
