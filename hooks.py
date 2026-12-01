@@ -29,6 +29,7 @@ _MOVED = {
     "path/structures/": "concepts/structures/",
     "path/resources-operations/": "concepts/resources-operations/",
     "path/portable-schema/": "concepts/portable-schema/",
+    "concepts/other/": "concepts/exploratory/",
 }
 
 

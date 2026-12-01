@@ -2,11 +2,11 @@
 human_reviewed: 2026-11-30
 ---
 
-# Other concepts
+# Exploratory concepts
 
 <div class="notice exploratory" role="note" markdown="span">
-**Exploratory**
-Nothing on this page is decided, and the attributes it shows are not built. It records ideas being tried, for discussion.
+**Not decided**
+The attributes this page shows are not built. It records ideas being tried, for discussion.
 </div>
 
 ## Actions that store nothing {#actions}
