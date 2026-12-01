@@ -12,10 +12,10 @@ A structure describes a thing's data: each key, its type, its allowed values and
 A module declares in Portable Schema the keys it owns. Until it does, a structure is read from what already describes the data: config schema, field definitions, or a JSON Schema document such as a component's props. A module changes nothing to be read. But a structure read this way can only say what its source can say, and the [groundwork](../path/groundwork.md) adds to what core's definitions can: defaults, labels for choices, and rules that depend on another key.
 
 <figure class="diagram">
-<svg viewBox="0 0 520 266" role="img" aria-label="Keys a module declares in Portable Schema through a builder, and config schema, field definitions and JSON Schema through readers, all become one kind of structure.">
+<svg viewBox="0 0 520 266" role="img" aria-label="Keys a module declares in code through the builder, and config schema, field definitions and JSON Schema through readers, all become a structure in Portable Schema.">
 <defs><marker id="dia-read" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 8 4 0 8z" class="head"/></marker></defs>
 <rect x="1" y="2" width="214" height="52" rx="4" class="accent"/>
-<text x="15" y="24" class="b" text-anchor="start">Declared in Portable Schema</text>
+<text x="15" y="24" class="b" text-anchor="start">Declared in code</text>
 <text x="15" y="42" class="s" text-anchor="start">the keys a module owns</text>
 <path d="M215 28 H270 C325 28 310 109 355 109" class="line" marker-end="url(#dia-read)"/>
 <text x="243" y="21" class="s" text-anchor="middle">builder</text>
@@ -34,14 +34,15 @@ A module declares in Portable Schema the keys it owns. Until it does, a structur
 <text x="15" y="252" class="s" text-anchor="start">such as a component's props</text>
 <path d="M215 238 H270 C325 238 310 157 355 157" class="line read" marker-end="url(#dia-read)"/>
 <text x="243" y="231" class="s" text-anchor="middle">reader</text>
-<rect x="359" y="62" width="160" height="142" rx="4" class="accent fill"/>
-<text x="374" y="90" class="b" text-anchor="start">Structure</text>
-<text x="374" y="116" class="s" text-anchor="start">keys and types</text>
-<text x="374" y="136" class="s" text-anchor="start">labels and defaults</text>
-<text x="374" y="156" class="s" text-anchor="start">choices</text>
-<text x="374" y="176" class="s" text-anchor="start">rules</text>
+<rect x="359" y="58" width="160" height="150" rx="4" class="accent fill"/>
+<text x="374" y="86" class="b" text-anchor="start">Structure</text>
+<text x="374" y="110" class="b s" text-anchor="start">in Portable Schema</text>
+<text x="374" y="137" class="s" text-anchor="start">keys and types</text>
+<text x="374" y="156" class="s" text-anchor="start">labels and defaults</text>
+<text x="374" y="175" class="s" text-anchor="start">choices</text>
+<text x="374" y="194" class="s" text-anchor="start">rules</text>
 </svg>
-<figcaption>Declared or read, the result is the same kind of structure. A module writes nothing for the readers (dashed).</figcaption>
+<figcaption>Declared or read, the result is a structure in Portable Schema. A module writes nothing for the readers (dashed).</figcaption>
 </figure>
 
 ### Declared in Portable Schema {#declared-in-code}
