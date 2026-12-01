@@ -39,26 +39,51 @@ Tool API states the kind as one value on the tool, and the same tool class holds
 Each would go on the method that does the work, as `#[Hook]` does, in a class that can have services injected. This one stands alone:
 
 ```php
-#[Trigger('cache.rebuild',
-  label: new TranslatableMarkup('Clear all caches'),
-  permission: 'administer site configuration',
-)]
-public function rebuild(): void {
-  drupal_flush_all_caches();
+final class CacheTriggers {
+
+  #[Trigger('cache.rebuild',
+    label: new TranslatableMarkup('Clear all caches'),
+    permission: 'administer site configuration',
+  )]
+  public function rebuild(): void {
+    drupal_flush_all_caches();
+  }
+
 }
 ```
 
-A resource could have them too, beside its operations. This one is on a resource for image styles, so it does not name the resource:
+A resource could have them too, beside its operations. This sketch is of a resource for image styles, which the proof of concept does not have. The trigger is on the resource's own class, so it does not name the resource:
 
 ```php
-#[Trigger('flush',
-  label: new TranslatableMarkup('Flush'),
-  permission: 'administer image styles',
-)]
-public function flush(string $name): void {
-  $this->entityTypeManager->getStorage('image_style')->load($name)?->flush();
+#[Resource('image.style', identity: ['name'], storage: ImageStyleStorage::class)]
+final class ImageStyleResource implements ResourceInterface {
+
+  public function __construct(
+    private readonly EntityTypeManagerInterface $entityTypeManager,
+  ) {}
+
+  #[Operation('update',
+    label: new TranslatableMarkup('Edit an image style'),
+    permission: 'administer image styles',
+  )]
+  public static function update(string $name): OperationContext {
+    return new OperationContext(known: ['name' => $name]);
+  }
+
+  #[Trigger('flush',
+    label: new TranslatableMarkup('Flush'),
+    permission: 'administer image styles',
+  )]
+  public function flush(string $name): void {
+    $this->entityTypeManager->getStorage('image_style')->load($name)?->flush();
+  }
+
+  // The keys are left out.
+
 }
 ```
+
+A trigger in another class, such as another module's, would name the resource it belongs to.
 
 - **Identity, and no stored values.** A trigger on a resource is told which thing it is about. It is not given what that thing stores, which an update is.
 - **Static methods declare, other methods do the work.** An operation's method is static and says which thing is meant, because storage does its work. A trigger's method is the work.
