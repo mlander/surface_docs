@@ -32,4 +32,4 @@ Some modules add entries to a list the owner stores, as Pathauto does for punctu
 
 ## Recording who ran what {#observability}
 
-Every way in runs an operation through one place, so one place can record who ran what, through which way in, and what was refused. What that place records itself, and what it leaves to logging and other modules, is open.
+Every write through an operation goes through one pipeline, but a generated form reaches it by its own route and the other ways in through the runner. Which of these records who ran what, through which way in, and what was refused, and what is left to logging and other modules, is open.
