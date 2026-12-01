@@ -33,7 +33,7 @@ Core could add a Tool API tool for each action on each thing. One thing would th
 ## Where to go next
 
 - **[The concepts](concepts/index.md).** Structures, resources with their operations, and Portable Schema, on one example from core.
-- **[Why](why/index.md).** The questions a reader usually brings before looking at code.
+- **[Why](why/index.md).** What describing data in several places costs today, what one description changes, and why it belongs in core.
 - **[Why not Tool API?](why/not-tool-api.md)** Tool API has a role in this. Surface takes its idea one step further.
 - **[See it on real code](adopting/index.md).** Placing a block, the site information settings, and field settings as Tool API tools, each as a small change beside what exists.
 - **[The path into core](path/index.md).** How the proof of concept is split into pieces core can review, and how each is validated.
