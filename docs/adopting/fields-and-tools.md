@@ -44,7 +44,7 @@ The three operations are methods on the class. A method's parameters are what th
   }
 ```
 
-Each asks `administer %entity_type fields`, the permission Field UI already defines for each entity type. `%entity_type` is filled from the operation's `$entity_type` parameter, which each method hands on as a known value: adding a field to a content type asks `administer node fields`. Each Tool API tool takes `entity_type` as an input of its own, beside the field's values.
+Each asks the permission Field UI already defines for the entity type, such as `administer node fields` for a content type. The permission depends on the entity type, so the access class, `FieldInstanceAccess`, asks it. It reads the entity type from the operation's `$entity_type` parameter. Each Tool API tool takes `entity_type` as an input of its own, beside the field's values.
 
 The keys are declared once, in `defineInputs()`, and every operation reads them. The first four say which field it is, and those the operation already knows are fixed:
 
@@ -111,7 +111,7 @@ The operations become `surface:field.instance:create`, `surface:field.instance:c
 
 A tool can tell its caller only what it can read itself. The difference here is what there is to read about the address settings, not which tool reads it.
 
-Say the caller, such as an AI agent, wants three things from an address field: only the United States and Canada, a required organization, and a hidden last name. Before it calls a tool, all it has is the tool's input schema. The proof of concept's [comparison test](https://git.drupalcode.org/project/surface/-/blob/c72ad42a/modules/surface_examples_field/COMPARISON.md) generates both schemas below.
+Say the caller, such as an AI agent, wants three things from an address field: only the United States and Canada, a required organization, and a hidden last name. Before it writes anything, all it has is the tool's input schema, read once the field and the bundle are named. The proof of concept's [comparison test](https://git.drupalcode.org/project/surface/-/blob/c72ad42a/modules/surface_examples_field/COMPARISON.md) generates both schemas below.
 
 ### Before: config schema
 
@@ -139,6 +139,8 @@ The address field type declares its settings as a structure, and any tool can re
 ```json
 --8<-- "modules/surface_examples_field/COMPARISON.md:350:389"
 ```
+
+`create_with_storage` is told the field type in the call, so its caller asks `surface:field.instance:create_with_storage:schema` for the same settings first.
 
 Each address property is named and labeled, with the three values it takes. The caller sends what it wants, as `settings`:
 
