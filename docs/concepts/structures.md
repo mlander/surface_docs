@@ -49,7 +49,7 @@ A module declares in Portable Schema the keys it owns. Until it does, a structur
 
 This is how a module converts its own settings, and how core's common settings forms would be converted ahead of time. Each key carries its title, description, default and checks, written with a builder that produces JSON Schema.
 
-As an example, these are four of the keys of core's site information settings, as [`surface_examples_site`](https://git.drupalcode.org/project/surface/-/tree/c72ad42a/modules/surface_examples_site) declares them. It is an example module in the proof of concept that plays core converting its own settings:
+As an example, these are four of the keys of core's site information settings, as [`surface_examples_site`](https://git.drupalcode.org/project/surface/-/tree/8e638add/modules/surface_examples_site) declares them. It is an example module in the proof of concept that plays core converting its own settings:
 
 ```php
 --8<-- "modules/surface_examples_site/src/Resource/SiteInformationResource.php:67:94"
@@ -88,7 +88,7 @@ A list of allowed values carries its labels, so the list that validates is the l
 
 ### Secrets
 
-A key whose stored value is never read back, such as an API key, is marked with JSON Schema's `writeOnly`. This key is from the settings of an example webhook, in [`surface_examples`](https://git.drupalcode.org/project/surface/-/tree/c72ad42a/modules/surface_examples):
+A key whose stored value is never read back, such as an API key, is marked with JSON Schema's `writeOnly`. This key is from the settings of an example webhook, in [`surface_examples`](https://git.drupalcode.org/project/surface/-/tree/8e638add/modules/surface_examples):
 
 ```php
 --8<-- "modules/surface_examples/src/Resource/WebhookResource.php:39:42"
@@ -98,7 +98,7 @@ The form draws a password field that keeps the stored value when left empty, the
 
 ### Computed values {#computed}
 
-A key whose value follows from other keys, such as a machine name from a label, is computed. This is the machine name of a content type, as an example module in the proof of concept declares it ([`surface_examples_node_type`](https://git.drupalcode.org/project/surface/-/tree/c72ad42a/modules/surface_examples_node_type) supplies a resource for content types, since core has none):
+A key whose value follows from other keys, such as a machine name from a label, is computed. This is the machine name of a content type, as an example module in the proof of concept declares it ([`surface_examples_node_type`](https://git.drupalcode.org/project/surface/-/tree/8e638add/modules/surface_examples_node_type) supplies a resource for content types, since core has none):
 
 ```php
 --8<-- "modules/surface_examples_node_type/src/Resource/NodeTypeResource.php:120:129"
@@ -115,7 +115,7 @@ It is checked by its own rules like any key, and a refusal names the keys it cam
 
 A module adds its own keys to another module's structure in an alter class. It may narrow the owner's rules, never widen them. Its keys are stored under `third_party_settings.<module>`, so the owner's storage and schema never need to know them. Config entities already have this place, and simple config would get it ([the path into core](../path/index.md)).
 
-As an example, `surface_examples` has settings for an event registration, with a title and a capacity. A second module, [`surface_examples_compliance`](https://git.drupalcode.org/project/surface/-/tree/c72ad42a/modules/surface_examples_compliance), stands in for a contributed one that extends it: it adds an event license, limits the capacity to 100 without one, and rewords the title's label. Its alter names the registration's class, `RegistrationStep3Resource`:
+As an example, `surface_examples` has settings for an event registration, with a title and a capacity. A second module, [`surface_examples_compliance`](https://git.drupalcode.org/project/surface/-/tree/8e638add/modules/surface_examples_compliance), stands in for a contributed one that extends it: it adds an event license, limits the capacity to 100 without one, and rewords the title's label. Its alter names the registration's class, `RegistrationStep3Resource`:
 
 ```php
 --8<-- "modules/surface_examples_compliance/src/Alter/RegistrationComplianceAlter.php:34:35"
