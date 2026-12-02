@@ -39,7 +39,7 @@ Each asks the permission Field UI already defines for the entity type, such as `
 The keys are declared once, in `defineInputs()`, and every operation reads them. The first four say which field it is, and those the operation already knows are fixed:
 
 ```php
---8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:142:199"
+--8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:142:197"
 ```
 
 `settings` depends on `field_type`. A field type that declares its settings structure uses it. Every other field type has its settings read from its config schema, `field.field_settings.<field type>`, so the Tool API tools can add any field Field UI can.
@@ -101,7 +101,7 @@ The operations become `surface:field.instance:create`, `surface:field.instance:c
 
 A tool can tell its caller only what it can read itself. The difference here is what there is to read about the address settings, not which tool reads it.
 
-Say the caller, such as an AI agent, wants three things from an address field: only the United States and Canada, a required organization, and a hidden last name. Before it writes anything, all it has is the tool's input schema, read once the field and the bundle are named. The proof of concept's [comparison test](https://git.drupalcode.org/project/surface/-/blob/8d5c20a6/modules/surface_examples_field/COMPARISON.md) generates both schemas below.
+Say the caller, such as an AI agent, wants three things from an address field: only the United States and Canada, a required organization, and a hidden last name. Before it writes anything, all it has is the tool's input schema, read once the field and the bundle are named. The proof of concept's [comparison test](https://git.drupalcode.org/project/surface/-/blob/c0e40324/modules/surface_examples_field/COMPARISON.md) generates both schemas below.
 
 ### Before: config schema
 

@@ -87,6 +87,8 @@ Core's constraint plugins stay. Each lands in the document in one of four ways, 
 | Runs only on the server | `ValidPath`, a reference that must name an existing entity, a check written in code | Named under `portable-check` with its options. The client knows the check exists and the server runs it. |
 | Deferred | A list from the site too long to write out, such as the entities to choose from | Left out and marked deferred, with an `x-portable-links` link where a client fetches the list |
 
+Where a keyword says the same as a constraint, such as `maxLength` for `Length` or `pattern` for `Regex`, declare the keyword: any JSON Schema validator runs it, and a `drupal:` check is left for rules only the server can judge.
+
 ## Extension keywords
 
 Plain JSON Schema keywords come first. Most of what core's definitions cannot say today has a standard keyword that core's output does not use yet: `maxLength`, `default`, `if`/`then` for a rule between keys, `writeOnly` for a secret. A generic validator reads all of them. A small set needs extension keywords:
