@@ -69,7 +69,7 @@ A settings object such as site information.
 | **Core gains** | Operations on a config object beside its form(s), each with a permission. A write through one checks the whole object against its schema before anything is saved |
 | **Not solved** | Another module's keys have [no place to be stored](#at-the-same-time). A form that already maps its elements to config with `#config_target`, and the resource beside it, do not yet describe the same thing |
 
-**Examples:** [Site information](../adopting/site-information.md), with its keys declared as core would declare them, and [the performance settings](https://git.drupalcode.org/project/surface/-/tree/ffb1b077/modules/surface_examples_performance), with two of their keys read from config schema.
+**Examples:** [Site information](../adopting/site-information.md), with its keys declared as core would declare them, and [the performance settings](https://git.drupalcode.org/project/surface/-/tree/f355ef41/modules/surface_examples_performance), with two of their keys read from config schema.
 
 ### Config entities {#config-entities}
 
@@ -81,7 +81,7 @@ A content type or a user role. Most of a site's structure is stored this way.
 | **Core gains** | A resource beside the entity type's form and access handlers, with create, update and delete as operations. What would be saved is checked against its config schema first |
 | **Not solved** | Config schema does not say which keys a person sets and which code sets, so a resource cannot be derived from it and is [written by hand](../open/index.md#config-entities) |
 
-**Example:** [Content types](https://git.drupalcode.org/project/surface/-/tree/ffb1b077/modules/surface_examples_node_type), with a form beside core's for adding and editing one.
+**Example:** [Content types](https://git.drupalcode.org/project/surface/-/tree/f355ef41/modules/surface_examples_node_type), with a form beside core's for adding and editing one.
 
 ### Plugin settings {#plugin-settings}
 
@@ -93,7 +93,7 @@ The settings of a block, a formatter or a condition. They are a structure, with 
 | **Core gains** | A plugin names its structure, on its own class or a separate one. The settings form, its checks and the defaults come from it, and so does what any operation that uses the plugin accepts |
 | **Not solved** | A field type's storage settings have no form drawn from a structure yet. Image effects, CKEditor 5 plugins and media sources are not tried |
 
-**Examples:** [A block and a formatter](https://git.drupalcode.org/project/surface/-/tree/ffb1b077/modules/surface_examples_plugins) whose settings forms come from a structure, and [the address field's settings](../adopting/fields-and-tools.md) from the contributed Address module.
+**Examples:** [A block and a formatter](https://git.drupalcode.org/project/surface/-/tree/f355ef41/modules/surface_examples_plugins) whose settings forms come from a structure, and [the address field's settings](../adopting/fields-and-tools.md) from the contributed Address module.
 
 ### Config that holds plugins {#config-with-plugins}
 
@@ -117,7 +117,7 @@ A node, a media item or a user. Core already has most of what an operation needs
 | **Core gains** | Named operations with one description of their input, the same for a form, a Tool API tool, HTTP and Drush |
 | **Not solved** | Changing one value of a multi-value field without sending the others, translations, and what other modules add to the form, such as a path alias, a menu link or the moderation state. Keys another module adds have nowhere to be stored. How this relates to JSON:API is [open](../open/later.md) |
 
-**Example:** [A basic page](https://git.drupalcode.org/project/surface/-/tree/ffb1b077/modules/surface_examples_entity) created, edited and deleted through operations derived from its field definitions. A field with several values is a list, and a write sends the whole list.
+**Example:** [A basic page](https://git.drupalcode.org/project/surface/-/tree/f355ef41/modules/surface_examples_entity) created, edited and deleted through operations derived from its field definitions. A field with several values is a list, and a write sends the whole list.
 
 Nothing here waits for the config work, and the config work does not wait for it.
 
@@ -140,7 +140,7 @@ A [form drawn from the same description](../concepts/resources-operations.md#for
 
 Each is prototyped in the proof of concept, extracted as a change to one core subsystem, tried on real core and contributed modules, filed as a core issue that stands on its own, and reviewed by that subsystem's maintainers. What review changes goes back into the proof of concept.
 
-None of these pieces is drafted as a core issue yet. Three groundwork issues are open in core's queue, and the rest of the groundwork is drafted in the proof of concept's [core gaps](https://git.drupalcode.org/project/surface/-/blob/ffb1b077/docs/core-gaps.md#the-order), which still uses an earlier order of five steps.
+None of these pieces is drafted as a core issue yet. Three groundwork issues are open in core's queue, and the rest of the groundwork is drafted in the proof of concept's [core gaps](https://git.drupalcode.org/project/surface/-/blob/f355ef41/docs/core-gaps.md#the-order), which still uses an earlier order of five steps.
 
 ## What stays out
 

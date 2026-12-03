@@ -45,7 +45,7 @@ No block plugin changes for this.
 Core's branding block is not touched. The resource's served schema shows what is read:
 
 ```json
---8<-- "tests/fixtures/block-placement/block.placement.create.full.json:2262:2288"
+--8<-- "tests/fixtures/block-placement/block.placement.create.full.json:2272:2298"
 ```
 
 The types and labels come from config schema, the defaults from `defaultConfiguration()`. The labels and descriptions in `blockForm()` are not read, because they live in PHP that nothing else can read. That is enough to place the block and check its settings.
@@ -53,12 +53,12 @@ The types and labels come from config schema, the defaults from `defaultConfigur
 An example of what the list of block plugins might look like. `surface_component`, explained [below](#component-block), declares its structure; each of the others is read from config schema, and names the schema it came from:
 
 ```json
---8<-- "tests/fixtures/block-placement/block.placement.create.full.json:185:207"
+--8<-- "tests/fixtures/block-placement/block.placement.create.full.json:187:209"
 ```
 
 ## A block that declares its structure {#component-block}
 
-As an example, take a block that lets a site builder place a component. They choose one of the site's [single-directory components](https://www.drupal.org/docs/develop/theming-drupal/using-single-directory-components), such as a card or a banner, and fill in its props and slots. The proof of concept has such a block, `surface_component`, in its example module [`surface_examples_component_block`](https://git.drupalcode.org/project/surface/-/tree/ffb1b077/modules/surface_examples_component_block).
+As an example, take a block that lets a site builder place a component. They choose one of the site's [single-directory components](https://www.drupal.org/docs/develop/theming-drupal/using-single-directory-components), such as a card or a banner, and fill in its props and slots. The proof of concept has such a block, `surface_component`, in its example module [`surface_examples_component_block`](https://git.drupalcode.org/project/surface/-/tree/f355ef41/modules/surface_examples_component_block).
 
 Each component has its own props and slots, and which components exist depends on the site. Config schema written with the block cannot list them, so it leaves both unchecked:
 

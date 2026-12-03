@@ -101,7 +101,7 @@ The operations become `surface:field.instance:create`, `surface:field.instance:c
 
 A tool can tell its caller only what it can read itself. The difference here is what there is to read about the address settings, not which tool reads it.
 
-Say the caller, such as an AI agent, wants three things from an address field: only the United States and Canada, a required organization, and a hidden last name. Before it writes anything, all it has is the tool's input schema, read once the field and the bundle are named. The proof of concept's [comparison test](https://git.drupalcode.org/project/surface/-/blob/ffb1b077/modules/surface_examples_field/COMPARISON.md) generates both schemas below.
+Say the caller, such as an AI agent, wants three things from an address field: only the United States and Canada, a required organization, and a hidden last name. Before it writes anything, all it has is the tool's input schema, read once the field and the bundle are named. The proof of concept's [comparison test](https://git.drupalcode.org/project/surface/-/blob/f355ef41/modules/surface_examples_field/COMPARISON.md) generates both schemas below.
 
 ### Before: config schema
 
