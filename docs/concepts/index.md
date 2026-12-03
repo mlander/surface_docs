@@ -11,7 +11,7 @@ Three ideas carry the rest of this site: a structure, a resource with its operat
 A structure lists each key with its type, its label, its default and its rules. This is the key for the front page:
 
 ```php
---8<-- "modules/surface_examples_site/src/Resource/SiteInformationResource.php:87:93"
+--8<-- "modules/surface_examples_site/src/Resource/SiteInformationResource.php:96:102"
 ```
 
 It must be a path, start with a slash and be one the account may visit, and it cannot be left empty. Core keeps the same rules today in the form's PHP, where only that form runs them.
@@ -25,7 +25,7 @@ A structure has no operations and is not stored by itself. A block's settings ar
 A resource is a structure with a place to store it, and the named actions that may be taken. Site information has one action, `configure`, and a read beside it. This declares the resource, the action and the permission it asks, which is the one the form's route asks now:
 
 ```php
---8<-- "modules/surface_examples_site/src/Resource/SiteInformationResource.php:40:49"
+--8<-- "modules/surface_examples_site/src/Resource/SiteInformationResource.php:47:56"
 ```
 
 That operation is then reached in several ways, each derived from the declaration:
@@ -45,14 +45,20 @@ Whichever way it is called, the same steps run: ask the permission, check the in
 What an operation accepts is served as one document. It is JSON Schema with a few added keywords, called [Portable Schema](portable-schema.md). This is the front page in the document for `configure`:
 
 ```json
-"front_page": {
-  "title": "Default front page",
-  "description": "Specify a relative URL to display as the front page.",
-  "type": "string",
-  "pattern": "^/",
-  "default": "/user/login",
-  "portable-check": {
-    "drupal:ValidPath": {}
+"page": {
+  "title": "Pages",
+  "type": "object",
+  "properties": {
+    "front": {
+      "title": "Default front page",
+      "description": "Specify a relative URL to display as the front page.",
+      "type": "string",
+      "pattern": "^/",
+      "default": "/user/login",
+      "portable-check": {
+        "drupal:ValidPath": {}
+      }
+    }
   }
 }
 ```

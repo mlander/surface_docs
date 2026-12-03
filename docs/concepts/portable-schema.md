@@ -62,15 +62,41 @@ As an example, these are two keys in the document for saving core's site informa
     "drupal:Email": {}
   }
 },
-"front_page": {
-  "title": "Default front page",
-  "description": "Specify a relative URL to display as the front page.",
-  "type": "string",
-  "pattern": "^/",
-  "default": "/user/login",
-  "portable-check": {
-    "drupal:ValidPath": {}
-  }
+"page": {
+  "title": "Pages",
+  "type": "object",
+  "properties": {
+    "front": {
+      "title": "Default front page",
+      "description": "Specify a relative URL to display as the front page.",
+      "type": "string",
+      "pattern": "^/",
+      "default": "/user/login",
+      "portable-check": {
+        "drupal:ValidPath": {}
+      }
+    },
+    "403": {
+      "title": "Default 403 (access denied) page",
+      "description": "This page is displayed when the requested document is denied to the current user. Leave blank to display a generic \"access denied\" page.",
+      "type": ["string", "null"],
+      "pattern": "^/",
+      "portable-check": {
+        "drupal:ValidPath": {}
+      }
+    },
+    "404": {
+      "title": "Default 404 (not found) page",
+      "description": "This page is displayed when no other content matches the requested document. Leave blank to display a generic \"page not found\" page.",
+      "type": ["string", "null"],
+      "pattern": "^/",
+      "portable-check": {
+        "drupal:ValidPath": {}
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": ["front"]
 }
 ```
 

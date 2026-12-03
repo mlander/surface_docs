@@ -94,10 +94,10 @@ Operations are declared on the resource's class with attributes, as plugins and 
 --8<-- "modules/surface_examples_block/src/Resource/BlockPlacementResource.php:35:48"
 ```
 
-And a singleton's, core's site information settings, as [`surface_examples_site`](https://git.drupalcode.org/project/surface/-/tree/c0e40324/modules/surface_examples_site) declares them ([its keys](structures.md#declared-in-code)):
+And a singleton's, core's site information settings, as [`surface_examples_site`](https://git.drupalcode.org/project/surface/-/tree/ffb1b077/modules/surface_examples_site) declares them ([its keys](structures.md#declared-in-code)):
 
 ```php
---8<-- "modules/surface_examples_site/src/Resource/SiteInformationResource.php:40:49"
+--8<-- "modules/surface_examples_site/src/Resource/SiteInformationResource.php:47:56"
 ```
 
 The read is derived from the update.

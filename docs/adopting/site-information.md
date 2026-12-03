@@ -23,7 +23,7 @@ In core, two classes would sit beside the files the system module has today:
 | `config/schema/system.schema.yml` | The keys' types | Unchanged |
 | `config/install/system.site.yml` | The install values | Unchanged |
 | `src/Resource/SiteInformationResource.php` | The keys, the operations and their permission | Added |
-| `src/Storage/SiteInformationStorage.php` | Where each key is stored | Added |
+| `src/Storage/SiteInformationStorage.php` | The config object the keys are stored in | Added |
 
 In the proof of concept the two classes live in the example module `surface_examples_site`.
 
@@ -33,19 +33,19 @@ In the proof of concept the two classes live in the example module `surface_exam
 The resource names the config object, the operation and its permission, which already exists:
 
 ```php
---8<-- "modules/surface_examples_site/src/Resource/SiteInformationResource.php:40:49"
+--8<-- "modules/surface_examples_site/src/Resource/SiteInformationResource.php:47:56"
 ```
 
-Each key is declared once, with what core's form gives it. The first four:
+Each key is declared once, with what core's form gives it:
 
 ```php
---8<-- "modules/surface_examples_site/src/Resource/SiteInformationResource.php:67:94"
+--8<-- "modules/surface_examples_site/src/Resource/SiteInformationResource.php:75:116"
 ```
 
-The storage class names the config object and where the three pages are kept in it:
+The storage class names the config object. The keys are declared as core stores them, the three pages under `page`, so no key is renamed between the request and the config file:
 
 ```php
---8<-- "modules/surface_examples_site/src/Storage/SiteInformationStorage.php:17:33"
+--8<-- "modules/surface_examples_site/src/Storage/SiteInformationStorage.php:22:29"
 ```
 
 Each declared key is held to core's config schema at its path when the resource is built, so it can only narrow what the schema allows. Core's `label` type refuses control characters, so the name and the slogan state that check too. The check that each page is a path of this site the account can open is core's own `ValidPath` constraint, the one path aliases use.
@@ -54,9 +54,9 @@ What is added:
 
 | File | Code lines |
 |---|---:|
-| The resource | 78 |
-| The storage | 12 |
-| **Total** | **90** |
+| The resource | 81 |
+| The storage | 7 |
+| **Total** | **88** |
 | Optional, at rung 3: the route points at the generated form ([below](#generated-form)) | 1 |
 
 !!! note "Removed: nothing"
@@ -114,11 +114,11 @@ The performance example is such a module, over `system.performance`. It reads th
 ## Try it
 
 ```bash
---8<-- "modules/surface_examples_site/README.md:17:17"
+--8<-- "modules/surface_examples_site/README.md:19:19"
 ```
 
 A dry run through the Tool API tool:
 
 ```bash
---8<-- "modules/surface_examples_site/README.md:28:28"
+--8<-- "modules/surface_examples_site/README.md:30:30"
 ```
