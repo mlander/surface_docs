@@ -83,7 +83,6 @@ nav:
       - "Example 1: Site information": adopting/site-information.md
       - "Example 2: Placing a block": adopting/place-block.md
       - "Example 3: Fields and Tool API tools": adopting/fields-and-tools.md
-      - "A field definition, before and after": adopting/entity-field.md
       - What contrib sees: adopting/contrib.md
   - Path into core:
       - path/index.md
