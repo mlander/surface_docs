@@ -73,6 +73,7 @@ nav:
       - Resources and operations: concepts/resources-operations.md
       - Portable Schema: concepts/portable-schema.md
       - Exploratory concepts: concepts/exploratory.md
+      - Extension paths: concepts/extension-paths.md
   - Why:
       - why/index.md
       - Why not Tool API: why/not-tool-api.md

@@ -17,21 +17,21 @@ For a field type's settings, `field_add` reads the config schema, the only descr
 The field resource is declared once, for every field type; in core it would sit in the field module. Identity, storage and access are on the class:
 
 ```php
---8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:59:64"
+--8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:60:65"
 ```
 
 The three operations are methods on the class. A method's parameters are what the caller names up front: the entity type and the bundle, and for `create` and `update` the field too:
 
 ```php
---8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:78:91"
+--8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:79:92"
 ```
 
 ```php
---8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:108:121"
+--8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:109:122"
 ```
 
 ```php
---8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:130:137"
+--8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:132:140"
 ```
 
 Each asks the permission Field UI already defines for the entity type, such as `administer node fields` for a content type. The permission depends on the entity type, so the access class, `FieldInstanceAccess`, asks it. It reads the entity type from the operation's `$entity_type` parameter. Each Tool API tool takes `entity_type` as an input of its own, beside the field's values.
@@ -39,7 +39,7 @@ Each asks the permission Field UI already defines for the entity type, such as `
 The keys are declared once, in `defineInputs()`, and every operation reads them. The first four say which field it is, and those the operation already knows are fixed:
 
 ```php
---8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:142:197"
+--8<-- "modules/surface_examples_field/src/Resource/FieldInstanceResource.php:145:200"
 ```
 
 `settings` depends on `field_type`. A field type that declares its settings structure uses it. Every other field type has its settings read from its config schema, `field.field_settings.<field type>`, so the Tool API tools can add any field Field UI can.
@@ -101,7 +101,7 @@ The operations become `surface:field.instance:create`, `surface:field.instance:c
 
 A tool can tell its caller only what it can read itself. The difference here is what there is to read about the address settings, not which tool reads it.
 
-Say the caller, such as an AI agent, wants three things from an address field: only the United States and Canada, a required organization, and a hidden last name. Before it writes anything, all it has is the tool's input schema, read once the field and the bundle are named. The proof of concept's [comparison test](https://git.drupalcode.org/project/surface/-/blob/5d08ca61/modules/surface_examples_field/COMPARISON.md) generates both schemas below.
+Say the caller, such as an AI agent, wants three things from an address field: only the United States and Canada, a required organization, and a hidden last name. Before it writes anything, all it has is the tool's input schema, read once the field and the bundle are named. The proof of concept's [comparison test](https://git.drupalcode.org/project/surface/-/blob/ad59b6d2/modules/surface_examples_field/COMPARISON.md) generates both schemas below.
 
 ### Before: config schema
 
@@ -231,7 +231,7 @@ The labels are the ones the settings structure already declares for the override
 
 ### What a caller reads
 
-The proof of concept's [content entity example](https://git.drupalcode.org/project/surface/-/tree/5d08ca61/modules/surface_examples_entity) derives one resource for each bundle from its field definitions, as [the path](../path/index.md#content-entities) describes. For a field whose type declares its values, it uses that declaration.
+The proof of concept's [content entity example](https://git.drupalcode.org/project/surface/-/tree/ad59b6d2/modules/surface_examples_entity) derives one resource for each bundle from its field definitions, as [the path](../path/index.md#content-entities) describes. For a field whose type declares its values, it uses that declaration.
 
 Say a basic page has an address field that hides the middle name, requires the organization and allows Canada, France and the United States. The input schema of the page's `create` operation describes the field as this. Three of its twelve keys are shown, and the proof of concept's own `x-surface` and message keywords are left out:
 
