@@ -52,7 +52,7 @@ A field's storage is shared by every bundle that uses the field: how many values
 
 `create` and `update` leave it out with `omits: ['storage']`, so a call that names one bundle's field cannot change the storage other bundles share. The field's read leaves it out too and keeps the keys that name it, so what a read returns can be sent back to `update`.
 
-Field UI's edit form changes a field and its storage on one page, and that page stays Field UI's. Through the operations, a storage is changed by `field.storage:update`, in a call and a Tool API tool of its own.
+Field UI's edit form changes a field and its storage on one page, and that page stays Field UI's. Through the operations, a storage is changed by `field.storage:update`, in a call and a Tool API tool of its own. The update names the storage's update as a related operation, so a form for it can draw both under one Save.
 
 !!! question "TBD"
     Deleting a field is not built. Core deletes a storage with its last field, so the storage resource needs no delete of its own.
