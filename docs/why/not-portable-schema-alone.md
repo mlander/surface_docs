@@ -68,7 +68,7 @@ Another module adds a key to a structure it does not own, or narrows one of its 
 
     // A second setting is left out.
 
---8<-- "modules/surface_examples_extras/src/Alter/NodeTypeAlter.php:97:105"
+--8<-- "modules/surface_examples_extras/src/Alter/NodeTypeAlter.php:101:109"
   }
 ```
 

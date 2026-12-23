@@ -101,7 +101,7 @@ The operations become `surface:field.instance:create`, `surface:field.instance:c
 
 A tool can tell its caller only what it can read itself. The difference here is what there is to read about the address settings, not which tool reads it.
 
-Say the caller, such as an AI agent, wants three things from an address field: only the United States and Canada, a required organization, and a hidden last name. Before it writes anything, all it has is the tool's input schema, read once the field and the bundle are named. The proof of concept's [comparison test](https://git.drupalcode.org/project/surface/-/blob/ad59b6d2/modules/surface_examples_field/COMPARISON.md) generates both schemas below.
+Say the caller, such as an AI agent, wants three things from an address field: only the United States and Canada, a required organization, and a hidden last name. Before it writes anything, all it has is the tool's input schema, read once the field and the bundle are named. The proof of concept's [comparison test](https://git.drupalcode.org/project/surface/-/blob/e1ee846d/modules/surface_examples_field/COMPARISON.md) generates both schemas below.
 
 ### Before: config schema
 
@@ -231,7 +231,7 @@ The labels are the ones the settings structure already declares for the override
 
 ### What a caller reads
 
-The proof of concept's [content entity example](https://git.drupalcode.org/project/surface/-/tree/ad59b6d2/modules/surface_examples_entity) derives one resource for each bundle from its field definitions, as [the path](../path/index.md#content-entities) describes. For a field whose type declares its values, it uses that declaration.
+The proof of concept's [content entity example](https://git.drupalcode.org/project/surface/-/tree/e1ee846d/modules/surface_examples_entity) derives one resource for each bundle from its field definitions, as [the path](../path/index.md#content-entities) describes. For a field whose type declares its values, it uses that declaration.
 
 Say a basic page has an address field that hides the middle name, requires the organization and allows Canada, France and the United States. The input schema of the page's `create` operation describes the field as this. Three of its twelve keys are shown, and the proof of concept's own `x-surface` and message keywords are left out:
 
